@@ -33,7 +33,17 @@ Test the diagram on the Linux console: the keys are typed as the event names,
 `+N` advances the clock by N ms:
 
     hsmc-build --platform LinuxConsole diagrams/hsm-box.graphml --run
-    test/run.sh                                                # the game scenario
+    test/run.sh                                                # the scenarios
+
+In CyberiadaPro the `hsm-to-c` plugin does the same on the open diagram:
+
+| Action | Does |
+|---|---|
+| Check the code | compiles the code of the diagram, the mistakes marked on the elements |
+| Build the program... | builds the sketch, the compiler errors marked on the elements |
+| Upload to the controller... | builds and uploads, the port of the connected Uno detected |
+| Run on the console... | runs the box on the console step by step: the key events posted, the clock stepped, the active states marked; the HAL calls in the output |
+| Run a scenario on the console... | runs a scenario file, e.g. `test/game.in` |
 
 The hand-written program of the earlier version is kept in `old`.
 
