@@ -1,0 +1,24 @@
+# the time: 300 s down to 60 s, the fifth KEY_LEFT is refused by the guard
+KEY_LEFT
+KEY_LEFT
+KEY_LEFT
+KEY_LEFT
+KEY_LEFT
+KEY_RIGHT
+KEY_LEFT
+# the first game: red 2 s, green 3 s, red to the end
+KEY_OK
++1000
+KEY_RED
++2000
+KEY_GREEN
++3000
+KEY_RED
++54000
+# red won: its LED blinks
++2000
+KEY_OK
+# the second game: nobody plays, a tie
+KEY_OK
++60000
+KEY_OK

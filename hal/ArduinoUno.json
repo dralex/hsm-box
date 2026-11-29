@@ -1,0 +1,136 @@
+{
+  "platform": "ArduinoUno",
+  "components": {
+    "light": {
+      "importFiles": [
+        "constants.h",
+        "light.h"
+      ],
+      "buildFiles": [
+        "include/constants.h",
+        "include/light.h",
+        "ArduinoUno/light.c",
+        "ArduinoUno/ports.h"
+      ],
+      "initializationFunction": "hal_led_init",
+      "methods": {
+        "hal_led_light": {
+          "parameters": [
+            {
+              "name": "player",
+              "type": "int"
+            },
+            {
+              "name": "on",
+              "type": "int"
+            }
+          ]
+        },
+        "hal_led_toggle": {
+          "parameters": [
+            {
+              "name": "player",
+              "type": "int"
+            }
+          ]
+        }
+      }
+    },
+    "display": {
+      "importFiles": [
+        "display.h"
+      ],
+      "buildFiles": [
+        "include/display.h",
+        "ArduinoUno/display.cpp"
+      ],
+      "initializationFunction": "hal_display_init",
+      "methods": {
+        "hal_display_setup": {
+          "parameters": [
+            {
+              "name": "seconds",
+              "type": "int"
+            }
+          ]
+        },
+        "hal_display_game": {
+          "parameters": [
+            {
+              "name": "red",
+              "type": "int"
+            },
+            {
+              "name": "green",
+              "type": "int"
+            },
+            {
+              "name": "player",
+              "type": "int"
+            }
+          ]
+        },
+        "hal_display_final": {
+          "parameters": [
+            {
+              "name": "red",
+              "type": "int"
+            },
+            {
+              "name": "green",
+              "type": "int"
+            }
+          ]
+        }
+      },
+      "libraries": [
+        "LCD_I2C"
+      ]
+    },
+    "audio": {
+      "importFiles": [
+        "audio.h"
+      ],
+      "buildFiles": [
+        "include/audio.h",
+        "ArduinoUno/audio.c"
+      ],
+      "initializationFunction": "hal_audio_init",
+      "methods": {
+        "hal_audio_play_start": {},
+        "hal_audio_play_final": {}
+      }
+    },
+    "buttons": {
+      "importFiles": [
+        "buttons.h"
+      ],
+      "buildFiles": [
+        "include/buttons.h",
+        "ArduinoUno/buttons.c",
+        "ArduinoUno/ports.h"
+      ],
+      "initializationFunction": "hal_buttons_init",
+      "loopActions": [
+        "hal_buttons_scan"
+      ],
+      "signals": {
+        "KEY_RED": {
+          "description": "the red player's button"
+        },
+        "KEY_GREEN": {
+          "description": "the green player's button"
+        },
+        "KEY_OK": {
+          "description": "the OK button"
+        },
+        "KEY_LEFT": {
+          "description": "the left button"
+        },
+        "KEY_RIGHT": {
+          "description": "the right button"
+        }
+      }
+    }
+  }
+}

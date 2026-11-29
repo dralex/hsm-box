@@ -6,11 +6,35 @@ The code is distributed under the GNU Public License (version 3).
 
 ## The Software
 
-The box is programmed by the code based on this HSM diagram:
+The box is programmed by this HSM diagram (`diagrams/hsm-box.graphml`):
 
 ![HSM diagram](diagrams/hsm.png)
 
-The simple SM dispatcher for Arduino was implemented to support this logic.
+The program is generated from the diagram by the `hsm-to-c` tool and runs on
+the C HSM dispatcher `hsm-dispatcher-c`. The diagram calls the functions of the
+box HAL and reacts to its events:
+
+```
+ hal/include/*.h          the C interface the diagram uses: hal_led_*, hal_display_*,
+                          hal_audio_*, the KEY_* events of the buttons
+ hal/ArduinoUno/          the HAL of the box: the pins, the LCD, the speaker, the buttons
+ hal/LinuxConsole/        the test HAL: the calls printed, the keys typed in the console
+ hal/<platform>.json      the HAL description read by hsm-to-c
+```
+
+The timer and the `TIME_TICK_1S`, `TIMER_ELAPSED` events come from the platform
+HAL of `hsm-to-c`. Build and upload the program:
+
+    hsmc-build diagrams/hsm-box.graphml                        # build/ArduinoUno/hsm-box
+    hsmc-build diagrams/hsm-box.graphml --upload /dev/ttyACM0
+
+Test the diagram on the Linux console: the keys are typed as the event names,
+`+N` advances the clock by N ms:
+
+    hsmc-build --platform LinuxConsole diagrams/hsm-box.graphml --run
+    test/run.sh                                                # the game scenario
+
+The hand-written program of the earlier version is kept in `old`.
 
 ## The Hardware
 
@@ -26,4 +50,6 @@ The electric circuit diagram will be published soon.
 
 ## Requirements
 
-* LCD library: https://github.com/blackhack/LCD_I2C/
+* hsm-to-c and hsm-dispatcher-c: https://github.com/dralex/hsm-to-c/
+* arduino-cli with the `arduino:avr` core
+* LCD library: https://github.com/blackhack/LCD_I2C/ (`arduino-cli lib install LCD_I2C`)

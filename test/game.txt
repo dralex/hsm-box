@@ -1,0 +1,323 @@
+ENTER Setup
+hal_led_light(0, 0)
+hal_led_light(1, 0)
+hal_display_setup(300)
+> KEY_LEFT
+hal_display_setup(240)
+> KEY_LEFT
+hal_display_setup(180)
+> KEY_LEFT
+hal_display_setup(120)
+> KEY_LEFT
+hal_display_setup(60)
+> KEY_LEFT
+> KEY_RIGHT
+hal_display_setup(120)
+> KEY_LEFT
+hal_display_setup(60)
+> KEY_OK
+EXIT Setup
+ENTER Game
+hal_display_game(0, 0, -1) left 60 s
+ENTER Wait
+> +1000
+EVENT TIME_TICK_1S
+hal_display_game(0, 0, -1) left 59 s
+> KEY_RED
+EXIT Wait
+ENTER Red
+hal_led_light(0, 1)
+hal_led_light(1, 0)
+hal_display_game(0, 0, 0) left 59 s
+> +2000
+EVENT TIME_TICK_1S
+hal_display_game(1, 0, 0) left 58 s
+EVENT TIME_TICK_1S
+hal_display_game(2, 0, 0) left 57 s
+> KEY_GREEN
+EXIT Red
+ENTER Green
+hal_led_light(1, 1)
+hal_led_light(0, 0)
+hal_display_game(2, 0, 1) left 57 s
+> +3000
+EVENT TIME_TICK_1S
+hal_display_game(2, 1, 1) left 56 s
+EVENT TIME_TICK_1S
+hal_display_game(2, 2, 1) left 55 s
+EVENT TIME_TICK_1S
+hal_display_game(2, 3, 1) left 54 s
+> KEY_RED
+EXIT Green
+ENTER Red
+hal_led_light(0, 1)
+hal_led_light(1, 0)
+hal_display_game(2, 3, 0) left 54 s
+> +54000
+EVENT TIME_TICK_1S
+hal_display_game(3, 3, 0) left 53 s
+EVENT TIME_TICK_1S
+hal_display_game(4, 3, 0) left 52 s
+EVENT TIME_TICK_1S
+hal_display_game(5, 3, 0) left 51 s
+EVENT TIME_TICK_1S
+hal_display_game(6, 3, 0) left 50 s
+EVENT TIME_TICK_1S
+hal_display_game(7, 3, 0) left 49 s
+EVENT TIME_TICK_1S
+hal_display_game(8, 3, 0) left 48 s
+EVENT TIME_TICK_1S
+hal_display_game(9, 3, 0) left 47 s
+EVENT TIME_TICK_1S
+hal_display_game(10, 3, 0) left 46 s
+EVENT TIME_TICK_1S
+hal_display_game(11, 3, 0) left 45 s
+EVENT TIME_TICK_1S
+hal_display_game(12, 3, 0) left 44 s
+EVENT TIME_TICK_1S
+hal_display_game(13, 3, 0) left 43 s
+EVENT TIME_TICK_1S
+hal_display_game(14, 3, 0) left 42 s
+EVENT TIME_TICK_1S
+hal_display_game(15, 3, 0) left 41 s
+EVENT TIME_TICK_1S
+hal_display_game(16, 3, 0) left 40 s
+EVENT TIME_TICK_1S
+hal_display_game(17, 3, 0) left 39 s
+EVENT TIME_TICK_1S
+hal_display_game(18, 3, 0) left 38 s
+EVENT TIME_TICK_1S
+hal_display_game(19, 3, 0) left 37 s
+EVENT TIME_TICK_1S
+hal_display_game(20, 3, 0) left 36 s
+EVENT TIME_TICK_1S
+hal_display_game(21, 3, 0) left 35 s
+EVENT TIME_TICK_1S
+hal_display_game(22, 3, 0) left 34 s
+EVENT TIME_TICK_1S
+hal_display_game(23, 3, 0) left 33 s
+EVENT TIME_TICK_1S
+hal_display_game(24, 3, 0) left 32 s
+EVENT TIME_TICK_1S
+hal_display_game(25, 3, 0) left 31 s
+EVENT TIME_TICK_1S
+hal_display_game(26, 3, 0) left 30 s
+EVENT TIME_TICK_1S
+hal_display_game(27, 3, 0) left 29 s
+EVENT TIME_TICK_1S
+hal_display_game(28, 3, 0) left 28 s
+EVENT TIME_TICK_1S
+hal_display_game(29, 3, 0) left 27 s
+EVENT TIME_TICK_1S
+hal_display_game(30, 3, 0) left 26 s
+EVENT TIME_TICK_1S
+hal_display_game(31, 3, 0) left 25 s
+EVENT TIME_TICK_1S
+hal_display_game(32, 3, 0) left 24 s
+EVENT TIME_TICK_1S
+hal_display_game(33, 3, 0) left 23 s
+EVENT TIME_TICK_1S
+hal_display_game(34, 3, 0) left 22 s
+EVENT TIME_TICK_1S
+hal_display_game(35, 3, 0) left 21 s
+EVENT TIME_TICK_1S
+hal_display_game(36, 3, 0) left 20 s
+EVENT TIME_TICK_1S
+hal_display_game(37, 3, 0) left 19 s
+EVENT TIME_TICK_1S
+hal_display_game(38, 3, 0) left 18 s
+EVENT TIME_TICK_1S
+hal_display_game(39, 3, 0) left 17 s
+EVENT TIME_TICK_1S
+hal_display_game(40, 3, 0) left 16 s
+EVENT TIME_TICK_1S
+hal_display_game(41, 3, 0) left 15 s
+EVENT TIME_TICK_1S
+hal_display_game(42, 3, 0) left 14 s
+EVENT TIME_TICK_1S
+hal_display_game(43, 3, 0) left 13 s
+EVENT TIME_TICK_1S
+hal_display_game(44, 3, 0) left 12 s
+EVENT TIME_TICK_1S
+hal_display_game(45, 3, 0) left 11 s
+EVENT TIME_TICK_1S
+hal_display_game(46, 3, 0) left 10 s
+EVENT TIME_TICK_1S
+hal_display_game(47, 3, 0) left 9 s
+EVENT TIME_TICK_1S
+hal_display_game(48, 3, 0) left 8 s
+EVENT TIME_TICK_1S
+hal_display_game(49, 3, 0) left 7 s
+EVENT TIME_TICK_1S
+hal_display_game(50, 3, 0) left 6 s
+EVENT TIME_TICK_1S
+hal_display_game(51, 3, 0) left 5 s
+EVENT TIME_TICK_1S
+hal_display_game(52, 3, 0) left 4 s
+EVENT TIME_TICK_1S
+hal_display_game(53, 3, 0) left 3 s
+EVENT TIME_TICK_1S
+hal_display_game(54, 3, 0) left 2 s
+EVENT TIME_TICK_1S
+hal_display_game(55, 3, 0) left 1 s
+EVENT TIME_TICK_1S
+hal_display_game(56, 3, 0) left 0 s
+EVENT TIMER_ELAPSED
+EXIT Red
+EXIT Game
+ENTER Results
+hal_display_final(56, 3)
+ENTER Red Won
+hal_led_light(0, 1)
+hal_led_light(1, 0)
+> +2000
+EVENT TIME_TICK_1S
+hal_led_toggle(0)
+EVENT TIME_TICK_1S
+hal_led_toggle(0)
+> KEY_OK
+EXIT Red Won
+EXIT Results
+ENTER Setup
+hal_led_light(0, 0)
+hal_led_light(1, 0)
+hal_display_setup(60)
+> KEY_OK
+EXIT Setup
+ENTER Game
+hal_display_game(0, 0, -1) left 60 s
+ENTER Wait
+> +60000
+EVENT TIME_TICK_1S
+hal_display_game(0, 0, -1) left 59 s
+EVENT TIME_TICK_1S
+hal_display_game(0, 0, -1) left 58 s
+EVENT TIME_TICK_1S
+hal_display_game(0, 0, -1) left 57 s
+EVENT TIME_TICK_1S
+hal_display_game(0, 0, -1) left 56 s
+EVENT TIME_TICK_1S
+hal_display_game(0, 0, -1) left 55 s
+EVENT TIME_TICK_1S
+hal_display_game(0, 0, -1) left 54 s
+EVENT TIME_TICK_1S
+hal_display_game(0, 0, -1) left 53 s
+EVENT TIME_TICK_1S
+hal_display_game(0, 0, -1) left 52 s
+EVENT TIME_TICK_1S
+hal_display_game(0, 0, -1) left 51 s
+EVENT TIME_TICK_1S
+hal_display_game(0, 0, -1) left 50 s
+EVENT TIME_TICK_1S
+hal_display_game(0, 0, -1) left 49 s
+EVENT TIME_TICK_1S
+hal_display_game(0, 0, -1) left 48 s
+EVENT TIME_TICK_1S
+hal_display_game(0, 0, -1) left 47 s
+EVENT TIME_TICK_1S
+hal_display_game(0, 0, -1) left 46 s
+EVENT TIME_TICK_1S
+hal_display_game(0, 0, -1) left 45 s
+EVENT TIME_TICK_1S
+hal_display_game(0, 0, -1) left 44 s
+EVENT TIME_TICK_1S
+hal_display_game(0, 0, -1) left 43 s
+EVENT TIME_TICK_1S
+hal_display_game(0, 0, -1) left 42 s
+EVENT TIME_TICK_1S
+hal_display_game(0, 0, -1) left 41 s
+EVENT TIME_TICK_1S
+hal_display_game(0, 0, -1) left 40 s
+EVENT TIME_TICK_1S
+hal_display_game(0, 0, -1) left 39 s
+EVENT TIME_TICK_1S
+hal_display_game(0, 0, -1) left 38 s
+EVENT TIME_TICK_1S
+hal_display_game(0, 0, -1) left 37 s
+EVENT TIME_TICK_1S
+hal_display_game(0, 0, -1) left 36 s
+EVENT TIME_TICK_1S
+hal_display_game(0, 0, -1) left 35 s
+EVENT TIME_TICK_1S
+hal_display_game(0, 0, -1) left 34 s
+EVENT TIME_TICK_1S
+hal_display_game(0, 0, -1) left 33 s
+EVENT TIME_TICK_1S
+hal_display_game(0, 0, -1) left 32 s
+EVENT TIME_TICK_1S
+hal_display_game(0, 0, -1) left 31 s
+EVENT TIME_TICK_1S
+hal_display_game(0, 0, -1) left 30 s
+EVENT TIME_TICK_1S
+hal_display_game(0, 0, -1) left 29 s
+EVENT TIME_TICK_1S
+hal_display_game(0, 0, -1) left 28 s
+EVENT TIME_TICK_1S
+hal_display_game(0, 0, -1) left 27 s
+EVENT TIME_TICK_1S
+hal_display_game(0, 0, -1) left 26 s
+EVENT TIME_TICK_1S
+hal_display_game(0, 0, -1) left 25 s
+EVENT TIME_TICK_1S
+hal_display_game(0, 0, -1) left 24 s
+EVENT TIME_TICK_1S
+hal_display_game(0, 0, -1) left 23 s
+EVENT TIME_TICK_1S
+hal_display_game(0, 0, -1) left 22 s
+EVENT TIME_TICK_1S
+hal_display_game(0, 0, -1) left 21 s
+EVENT TIME_TICK_1S
+hal_display_game(0, 0, -1) left 20 s
+EVENT TIME_TICK_1S
+hal_display_game(0, 0, -1) left 19 s
+EVENT TIME_TICK_1S
+hal_display_game(0, 0, -1) left 18 s
+EVENT TIME_TICK_1S
+hal_display_game(0, 0, -1) left 17 s
+EVENT TIME_TICK_1S
+hal_display_game(0, 0, -1) left 16 s
+EVENT TIME_TICK_1S
+hal_display_game(0, 0, -1) left 15 s
+EVENT TIME_TICK_1S
+hal_display_game(0, 0, -1) left 14 s
+EVENT TIME_TICK_1S
+hal_display_game(0, 0, -1) left 13 s
+EVENT TIME_TICK_1S
+hal_display_game(0, 0, -1) left 12 s
+EVENT TIME_TICK_1S
+hal_display_game(0, 0, -1) left 11 s
+EVENT TIME_TICK_1S
+hal_display_game(0, 0, -1) left 10 s
+EVENT TIME_TICK_1S
+hal_display_game(0, 0, -1) left 9 s
+EVENT TIME_TICK_1S
+hal_display_game(0, 0, -1) left 8 s
+EVENT TIME_TICK_1S
+hal_display_game(0, 0, -1) left 7 s
+EVENT TIME_TICK_1S
+hal_display_game(0, 0, -1) left 6 s
+EVENT TIME_TICK_1S
+hal_display_game(0, 0, -1) left 5 s
+EVENT TIME_TICK_1S
+hal_display_game(0, 0, -1) left 4 s
+EVENT TIME_TICK_1S
+hal_display_game(0, 0, -1) left 3 s
+EVENT TIME_TICK_1S
+hal_display_game(0, 0, -1) left 2 s
+EVENT TIME_TICK_1S
+hal_display_game(0, 0, -1) left 1 s
+EVENT TIME_TICK_1S
+hal_display_game(0, 0, -1) left 0 s
+EVENT TIMER_ELAPSED
+EXIT Wait
+EXIT Game
+ENTER Results
+hal_display_final(0, 0)
+ENTER Tie
+> KEY_OK
+EXIT Tie
+EXIT Results
+ENTER Setup
+hal_led_light(0, 0)
+hal_led_light(1, 0)
+hal_display_setup(60)
