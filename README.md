@@ -24,10 +24,13 @@ box HAL and reacts to its events:
 ```
 
 The timer and the `TIME_TICK_1S`, `TIMER_ELAPSED` events come from the platform
-HAL of `hsm-to-c`. Build and upload the program:
+HAL of `hsm-to-c`. Build and upload the program, or export it for the Arduino
+IDE (the LCD library copied into the sketch):
 
     hsmc-build diagrams/hsm-box.graphml                        # build/ArduinoUno/hsm-box
-    hsmc-build diagrams/hsm-box.graphml --upload /dev/ttyACM0
+    hsmc-build diagrams/hsm-box.graphml --upload               # the Uno found on USB
+    hsmc-build diagrams/hsm-box.graphml --upload --port /dev/ttyACM0
+    hsmc-export diagrams/hsm-box.graphml ~/Arduino             # ~/Arduino/hsm-box/hsm-box.ino
 
 Test the diagram on the Linux console: the keys are typed as the event names,
 `+N` advances the clock by N ms:
@@ -42,6 +45,7 @@ In CyberiadaPro the `hsm-to-c` plugin does the same on the open diagram:
 | Check the code | compiles the code of the diagram, the mistakes marked on the elements |
 | Build the program... | builds the sketch, the compiler errors marked on the elements |
 | Upload to the controller... | builds and uploads, the port of the connected Uno detected |
+| Export for the Arduino IDE... | writes the sketch folder with the LCD library, ready for the IDE 1.8 or 2.x |
 | Run on the console... | runs the box on the console step by step: the key events posted, the clock stepped, the active states marked; the HAL calls in the output |
 | Run a scenario on the console... | runs a scenario file, e.g. `test/game.in` |
 
@@ -62,5 +66,11 @@ The electric circuit diagram will be published soon.
 ## Requirements
 
 * hsm-to-c and hsm-dispatcher-c: https://github.com/dralex/hsm-to-c/
-* arduino-cli with the `arduino:avr` core
-* LCD library: https://github.com/blackhack/LCD_I2C/ (`arduino-cli lib install LCD_I2C`)
+* the Arduino Uno toolchain, either of (taken by `hsmc-build` as found):
+  * arduino-cli with the `arduino:avr` core;
+  * the Ubuntu packages (20.04 and later):
+    `sudo apt install make gcc-avr avr-libc avrdude arduino-core-avr`
+    (`arduino-core` on 20.04)
+* LCD library: https://github.com/blackhack/LCD_I2C/ (`arduino-cli lib install LCD_I2C`,
+  the Library Manager of the Arduino IDE, or unpacked into `~/Arduino/libraries`)
+* the user in the group `dialout` for the upload
