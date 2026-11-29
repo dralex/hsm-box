@@ -80,6 +80,7 @@ hal_display_setup(time_mode);
       <data key="dName">Game</data>
       <data key="dData">entry/
 red = green = 0;
+hal_display_game_start();
 hal_audio_play_start();
 hal_timer_start(time_mode * 1000UL);
 hal_display_game(red, green, PLAYER_NONE);
@@ -138,6 +139,7 @@ hal_display_game(red, green, PLAYER_GREEN);
     <node id="n2">
       <data key="dName">Results</data>
       <data key="dData">entry/
+hal_display_final_start();
 hal_audio_play_final();
 hal_display_final(red, green);
 </data>

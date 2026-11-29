@@ -36,7 +36,8 @@
 #define MS_IN_SECOND     1000UL
 #define SECONDS_COLUMN   11
 
-enum Screen { SCREEN_NONE, SCREEN_SETUP, SCREEN_GAME, SCREEN_FINAL };
+enum Screen { SCREEN_NONE, SCREEN_SETUP, SCREEN_GAME_START, SCREEN_GAME, SCREEN_FINAL_START,
+              SCREEN_FINAL, SCREEN_ERROR };
 
 static LCD_I2C lcd(LCD_DEVICE, LCD_COLUMNS, LCD_ROWS);
 static Screen screen = SCREEN_NONE;
@@ -80,6 +81,13 @@ void hal_display_setup(int seconds)
 	lcd.print(" min");
 }
 
+void hal_display_game_start(void)
+{
+	show(SCREEN_GAME_START);
+	lcd.setCursor(0, 0);
+	lcd.print("Starting MATCH..");
+}
+
 void hal_display_game(int red, int green, int player)
 {
 	char buffer[sizeof("mm:ss")];
@@ -95,6 +103,13 @@ void hal_display_game(int red, int green, int player)
 	lcd.setCursor(SECONDS_COLUMN, 1);
 	time_to_buffer(buffer, sizeof(buffer), green);
 	lcd.print(buffer);
+}
+
+void hal_display_final_start(void)
+{
+	show(SCREEN_FINAL_START);
+	lcd.setCursor(0, 0);
+	lcd.print("MATCH is OVER!!!");
 }
 
 void hal_display_final(int red, int green)
@@ -116,4 +131,15 @@ void hal_display_final(int red, int green)
 	lcd.print(" vs G");
 	time_to_buffer(buffer, sizeof(buffer), green);
 	lcd.print(buffer);
+}
+
+void hal_display_error(const char* text)
+{
+	// every error is shown anew
+	screen = SCREEN_ERROR;
+	lcd.clear();
+	lcd.setCursor(0, 0);
+	lcd.print("Error:");
+	lcd.setCursor(0, 1);
+	lcd.print(text);
 }

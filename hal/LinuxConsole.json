@@ -53,6 +53,7 @@
             }
           ]
         },
+        "hal_display_game_start": {},
         "hal_display_game": {
           "parameters": [
             {
@@ -69,6 +70,7 @@
             }
           ]
         },
+        "hal_display_final_start": {},
         "hal_display_final": {
           "parameters": [
             {
@@ -78,6 +80,14 @@
             {
               "name": "green",
               "type": "int"
+            }
+          ]
+        },
+        "hal_display_error": {
+          "parameters": [
+            {
+              "name": "text",
+              "type": "const char *"
             }
           ]
         }

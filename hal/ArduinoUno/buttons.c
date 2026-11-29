@@ -56,7 +56,7 @@ void hal_buttons_scan(void)
 		if (state != button_states[i] && ms - button_times[i] >= BUTTON_TIMEOUT) {
 			button_states[i] = state;
 			button_times[i] = ms;
-			if (state) {
+			if (state && !the_sm_finished) {
 				SIGNAL_DISPATCH(&the_sm, button_signals[i]);
 			}
 		}

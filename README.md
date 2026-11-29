@@ -17,7 +17,8 @@ box HAL and reacts to its events:
 ```
  hal/include/*.h          the C interface the diagram uses: hal_led_*, hal_display_*,
                           hal_audio_*, the KEY_* events of the buttons
- hal/ArduinoUno/          the HAL of the box: the pins, the LCD, the speaker, the buttons
+ hal/ArduinoUno/          the HAL of the box: the pins, the LCD, the speaker, the buttons;
+                          errors.c shows an error of the dispatcher and stops the box
  hal/LinuxConsole/        the test HAL: the calls printed, the keys typed in the console
  hal/<platform>.json      the HAL description read by hsm-to-c
 ```

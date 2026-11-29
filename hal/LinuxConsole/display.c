@@ -37,13 +37,28 @@ void hal_display_setup(int seconds)
 	printf("hal_display_setup(%d)\n", seconds);
 }
 
+void hal_display_game_start(void)
+{
+	printf("hal_display_game_start()\n");
+}
+
 void hal_display_game(int red, int green, int player)
 {
 	printf("hal_display_game(%d, %d, %d) left %lu s\n", red, green, player,
 	       hal_timer_left() / MS_IN_SECOND);
 }
 
+void hal_display_final_start(void)
+{
+	printf("hal_display_final_start()\n");
+}
+
 void hal_display_final(int red, int green)
 {
 	printf("hal_display_final(%d, %d)\n", red, green);
+}
+
+void hal_display_error(const char *text)
+{
+	printf("hal_display_error(\"%s\")\n", text);
 }

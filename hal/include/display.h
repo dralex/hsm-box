@@ -31,10 +31,16 @@ extern "C" {
 void hal_display_init(void);
 /* The setup screen: the game time */
 void hal_display_setup(int seconds);
+/* The screen of the start, shown while the start melody plays */
+void hal_display_game_start(void);
 /* The game screen: the time left, the times of the players, the active one */
 void hal_display_game(int red, int green, int player);
+/* The screen of the end, shown while the final melody plays */
+void hal_display_final_start(void);
 /* The final screen: the winner and the times */
 void hal_display_final(int red, int green);
+/* The error screen: the text on the second line */
+void hal_display_error(const char *text);
 
 #ifdef __cplusplus
 }
