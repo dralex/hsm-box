@@ -33,8 +33,7 @@
 #define BLINK_PERIOD 1000UL
 
 /* The texts of the CYB_ERR_* codes of the dispatcher */
-static const char *const error_texts[] = {"unknown", "too deep", "nested dispatch",
-                                          "no true branch"};
+static const char *const error_texts[] = {"unknown", "too deep", "no true branch"};
 #define ERROR_TEXTS (sizeof(error_texts) / sizeof(error_texts[0]))
 
 static int failed;
