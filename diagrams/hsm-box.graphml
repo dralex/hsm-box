@@ -56,7 +56,7 @@ eventPropagation/ block</data>
       <data key="dData">int time_mode;
 int red, green;</data>
       <data key="dGeometry">
-        <rect x="25.000000" y="1075.000000" width="450.000000" height="100.000000"/>
+        <rect x="25.000000" y="1025.000000" width="450.000000" height="175.000000"/>
       </data>
     </node>
     <node id="n0">
@@ -87,7 +87,7 @@ hal_led_light(PLAYER_GREEN, 0);
         <node id="n0::n1">
           <data key="dName">3 minutes</data>
           <data key="dData">entry/
-time_mode = 3;
+time_mode = 180;
 hal_display_setup(time_mode);
 </data>
           <data key="dGeometry">
@@ -97,7 +97,7 @@ hal_display_setup(time_mode);
         <node id="n0::n2">
           <data key="dName">1 minute</data>
           <data key="dData">entry/
-time_mode = 1;
+time_mode = 60;
 hal_display_setup(time_mode);
 </data>
           <data key="dGeometry">
@@ -107,7 +107,7 @@ hal_display_setup(time_mode);
         <node id="n0::n3">
           <data key="dName">5 minutes</data>
           <data key="dData">entry/
-time_mode = 5;
+time_mode = 300;
 hal_display_setup(time_mode);
 </data>
           <data key="dGeometry">
@@ -119,12 +119,12 @@ hal_display_setup(time_mode);
           <data key="dData">entry/
 hal_display_setup(time_mode);
 
-KEY_LEFT [time_mode &gt; 10]/
-time_mode -= 5;
+KEY_LEFT [time_mode &gt; 600]/
+time_mode -= 300;
 hal_display_setup(time_mode);
 
 KEY_RIGHT [time_mode &lt; 3600]/
-time_mode += 5;
+time_mode += 300;
 hal_display_setup(time_mode);
 </data>
           <data key="dGeometry">
@@ -204,11 +204,11 @@ hal_audio_play_final();
 hal_display_final(red, green);
 </data>
       <data key="dGeometry">
-        <rect x="925.000000" y="775.000000" width="950.000000" height="430.486408"/>
+        <rect x="925.000000" y="775.000000" width="950.000000" height="425.000000"/>
       </data>
       <graph id="n2:" edgedefault="directed">
         <data key="dGeometry">
-          <rect x="0.000000" y="111.000000" width="950.000000" height="319.486408"/>
+          <rect x="0.000000" y="111.000000" width="950.000000" height="314.000000"/>
         </data>
         <node id="n2::n0">
           <data key="dVertex">initial</data>
@@ -288,13 +288,13 @@ hal_led_toggle(PLAYER_GREEN);
     </edge>
     <edge id="n3-n0" source="n3" target="n0">
       <data key="dData">/
-time_mode = 3;
+time_mode = 300;
 </data>
       <data key="dTargetPoint">
         <point x="400.000000" y="0.000000"/>
       </data>
       <data key="dLabelGeometry">
-        <rect x="16.171237" y="8.606037" width="162.000000" height="27.000000"/>
+        <rect x="16.171237" y="-0.893963" width="181.250000" height="27.000000"/>
       </data>
     </edge>
     <edge id="n1::n3-n1::n0" source="n1::n3" target="n1::n0">
@@ -338,7 +338,7 @@ time_mode = 3;
         <point x="475.000000" y="0.000000"/>
       </data>
       <data key="dLabelGeometry">
-        <rect x="478.490273" y="608.889147" width="133.125000" height="27.000000"/>
+        <rect x="478.490273" y="623.404852" width="133.125000" height="27.000000"/>
       </data>
     </edge>
     <edge id="n2::n0-n2::n1" source="n2::n0" target="n2::n1">
@@ -391,15 +391,13 @@ time_mode = 3;
         <point x="425.000000" y="775.000000"/>
       </data>
       <data key="dLabelGeometry">
-        <rect x="-268.613890" y="233.416072" width="65.750000" height="27.000000"/>
+        <rect x="-268.613890" y="230.672868" width="65.750000" height="27.000000"/>
       </data>
     </edge>
     <edge id="n0::n0-n0::n5" source="n0::n0" target="n0::n5">
     </edge>
-    <edge id="n0::n5-n0::n1" source="n0::n5" target="n0::n1">
-    </edge>
     <edge id="n0::n5-n0::n2" source="n0::n5" target="n0::n2">
-      <data key="dData">[time_mode == 1]/</data>
+      <data key="dData">[time_mode == 60]/</data>
       <data key="dGeometry">
         <point x="-305.000000" y="20.000000"/>
       </data>
@@ -407,11 +405,11 @@ time_mode = 3;
         <point x="25.000000" y="0.000000"/>
       </data>
       <data key="dLabelGeometry">
-        <rect x="-208.645097" y="-11.568752" width="162.000000" height="27.000000"/>
+        <rect x="-208.647808" y="-21.068752" width="187.552297" height="27.000000"/>
       </data>
     </edge>
     <edge id="n0::n5-n0::n3" source="n0::n5" target="n0::n3">
-      <data key="dData">[time_mode == 5]/</data>
+      <data key="dData">[time_mode == 300]/</data>
       <data key="dGeometry">
         <point x="345.000000" y="20.000000"/>
       </data>
@@ -419,7 +417,7 @@ time_mode = 3;
         <point x="300.000000" y="0.000000"/>
       </data>
       <data key="dLabelGeometry">
-        <rect x="217.475994" y="35.314559" width="162.000000" height="27.000000"/>
+        <rect x="210.218141" y="25.814559" width="181.250000" height="27.000000"/>
       </data>
     </edge>
     <edge id="n0::n1-n0::n2" source="n0::n1" target="n0::n2">
@@ -484,7 +482,7 @@ time_mode = 3;
     </edge>
     <edge id="n0::n3-n0::n4" source="n0::n3" target="n0::n4">
       <data key="dData">KEY_RIGHT/
-time_mode += 5;
+time_mode += 300;
 </data>
       <data key="dSourcePoint">
         <point x="75.000000" y="111.000000"/>
@@ -493,11 +491,11 @@ time_mode += 5;
         <point x="150.000000" y="0.000000"/>
       </data>
       <data key="dLabelGeometry">
-        <rect x="-87.949518" y="120.085260" width="154.911323" height="46.000000"/>
+        <rect x="-109.641175" y="120.085260" width="172.736893" height="46.000000"/>
       </data>
     </edge>
     <edge id="n0::n4-n0::n3" source="n0::n4" target="n0::n3">
-      <data key="dData">KEY_LEFT [time_mode == 10]/</data>
+      <data key="dData">KEY_LEFT [time_mode == 600]/</data>
       <data key="dSourcePoint">
         <point x="200.000000" y="0.000000"/>
       </data>
@@ -505,7 +503,7 @@ time_mode += 5;
         <point x="125.000000" y="111.000000"/>
       </data>
       <data key="dLabelGeometry">
-        <rect x="205.743072" y="-52.806928" width="177.233475" height="46.000000"/>
+        <rect x="204.292859" y="-62.306928" width="186.371384" height="46.000000"/>
       </data>
     </edge>
     <edge id="n0::n5-n0::n4" source="n0::n5" target="n0::n4">
@@ -521,9 +519,9 @@ time_mode += 5;
       </data>
     </edge>
     <edge id="n0::n5-n0::n1#0" source="n0::n5" target="n0::n1">
-      <data key="dData">[time_mode == 3]/</data>
+      <data key="dData">[time_mode == 180]/</data>
       <data key="dLabelGeometry">
-        <rect x="29.779049" y="34.411718" width="162.000000" height="27.000000"/>
+        <rect x="29.779049" y="24.911718" width="181.250000" height="27.000000"/>
       </data>
     </edge>
   </graph>
