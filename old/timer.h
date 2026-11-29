@@ -1,7 +1,7 @@
 /* -----------------------------------------------------------------------------
  * The Game Timer Box
  * -----------------------------------------------------------------------------
- * 
+ *
  * The HAL: Timer functions
  *
  * Copyright (C) 2026 Alexey Fedoseev <aleksey@fedoseev.net>
@@ -10,7 +10,7 @@
  * modify it under the terms of the GNU Lesser General Public
  * License as published by the Free Software Foundation; either
  * version 3 of the License, or (at your option) any later version.
- * 
+ *
  * This program is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
@@ -57,7 +57,7 @@ uint32_t hal_timer_left_sec()
 
 void hal_timer_stop()
 {
-	timer_counter = timer_last = timer_length = 0;	
+	timer_counter = timer_last = timer_length = 0;
 }
 
 int hal_timer_check()
@@ -71,7 +71,7 @@ int hal_timer_check()
 		result |= TIMER_FLAG_1SEC;
 	}
 	timer_1sec_last = ms;
-	
+
 	if (timer_length) {
 		// DEBUG_("Timer counter before: ");
 		// DEBUG_(timer_counter);

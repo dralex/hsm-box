@@ -1,7 +1,7 @@
 /* -----------------------------------------------------------------------------
  * The Game Timer Box
  * -----------------------------------------------------------------------------
- * 
+ *
  * The HAL: Audio functions
  *
  * Copyright (C) 2026 Alexey Fedoseev <aleksey@fedoseev.net>
@@ -10,7 +10,7 @@
  * modify it under the terms of the GNU Lesser General Public
  * License as published by the Free Software Foundation; either
  * version 3 of the License, or (at your option) any later version.
- * 
+ *
  * This program is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
@@ -50,7 +50,7 @@ int notes_tab[] = {1911, 1702, 1516, 1431, 1275, 1136, 1012}; // BASS C-B
 //						 NOTE_C, NOTE_D, NOTE_F, NOTE_D, NOTE_G, REST, NOTE_G, NOTE_G, NOTE_F};
 //int8_t start_melody[] = {NOTE_C, NOTE_E, NOTE_G, NOTE_G, REST, NOTE_G, NOTE_F, NOTE_G, NOTE_A, NOTE_G};
 int start_melody[] = {NOTE_C, 100, NOTE_G, 100, NOTE_A, 100,
-					  NOTE_G, 100, NOTE_A, 100, NOTE_B, 100}; 
+					  NOTE_G, 100, NOTE_A, 100, NOTE_B, 100};
 size_t start_melody_size = sizeof(start_melody) / sizeof(int);
 
 int final_melody[] = {NOTE_E, 100, NOTE_F, 100, NOTE_F, 100,
@@ -96,7 +96,7 @@ void hal_audio_init()
 {
 	pinMode(PORT_AUDIO, OUTPUT);
 	pinMode(PORT_AUDIO_POWER, OUTPUT);
-	digitalWrite(PORT_AUDIO, LOW);	
+	digitalWrite(PORT_AUDIO, LOW);
 }
 
 void hal_audio_play_start()

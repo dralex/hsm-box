@@ -1,7 +1,7 @@
 /* -----------------------------------------------------------------------------
  * The Game Timer Box
  * -----------------------------------------------------------------------------
- * 
+ *
  * The HAL: LED functions
  *
  * Copyright (C) 2026 Alexey Fedoseev <aleksey@fedoseev.net>
@@ -10,7 +10,7 @@
  * modify it under the terms of the GNU Lesser General Public
  * License as published by the Free Software Foundation; either
  * version 3 of the License, or (at your option) any later version.
- * 
+ *
  * This program is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
@@ -36,7 +36,7 @@ void hal_led_init()
 	// Setup output ports
 	pinMode(PORT_LED_RED, OUTPUT);
 	pinMode(PORT_LED_GREEN, OUTPUT);
-	
+
 	// Turned off by default
 	digitalWrite(PORT_LED_RED, LOW);
 	digitalWrite(PORT_LED_GREEN, LOW);
@@ -44,7 +44,7 @@ void hal_led_init()
 	red_led_state = green_led_state = 0;
 }
 
-void hal_led_light(int player, int on) 
+void hal_led_light(int player, int on)
 {
 	int port, level;
 	int *state;
@@ -59,10 +59,10 @@ void hal_led_light(int player, int on)
 		level = HIGH;
 		*state = 1;
 	} else {
-		level = LOW;		
+		level = LOW;
 		*state = 0;
 	}
-	digitalWrite(port, level);		
+	digitalWrite(port, level);
 }
 
 void hal_led_toggle(int player)

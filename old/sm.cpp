@@ -1,7 +1,7 @@
 /* -----------------------------------------------------------------------------
  * The Game Timer Box
  * -----------------------------------------------------------------------------
- * 
+ *
  * The game timer box project for Arduino - main functions
  *
  * Copyright (C) 2026 Alexey Fedoseev <aleksey@fedoseev.net>
@@ -10,7 +10,7 @@
  * modify it under the terms of the GNU Lesser General Public
  * License as published by the Free Software Foundation; either
  * version 3 of the License, or (at your option) any later version.
- * 
+ *
  * This program is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
@@ -33,7 +33,7 @@
 #include "errors.h"
 
 /* -----------------------------------------------------------------------------
- * The state machine states 
+ * The state machine states
  * ----------------------------------------------------------------------------- */
 
 enum SMState {
@@ -78,7 +78,7 @@ size_t state_hierarchy_count = sizeof(state_hierarchy) / sizeof(StateHierarchy);
 enum Event {
 	evTick =        0,
 	evButtonRed =   BUTTON_FLAG_RED,
-	evButtonGreen = BUTTON_FLAG_GREEN,  
+	evButtonGreen = BUTTON_FLAG_GREEN,
 	evButtonOK =    BUTTON_FLAG_OK,
 	evButtonLeft =  BUTTON_FLAG_LEFT,
 	evButtonRight = BUTTON_FLAG_RIGHT,
@@ -115,7 +115,7 @@ int on_setup_init(void* arg)
 {
 	DEBUG("On setup init");
 	hal_led_light(PLAYER_RED, 0);
-	hal_led_light(PLAYER_GREEN, 0);	
+	hal_led_light(PLAYER_GREEN, 0);
 	hal_display_setup(time_mode, 1);
 	return 0;
 }
@@ -179,7 +179,7 @@ int on_tie_init(void* arg)
 
 int on_error_sec(void* arg)
 {
-	DEBUG("On error sec");	
+	DEBUG("On error sec");
 	hal_led_toggle(PLAYER_RED);
 	hal_led_toggle(PLAYER_GREEN);
 	return 0;
@@ -210,23 +210,23 @@ int on_setup_right(void* arg)
 		time_mode += 5 * 60;
 	}
 	hal_display_setup(time_mode, 0);
-	return 0;	
+	return 0;
 }
 
 int on_game_sec(void* arg)
 {
 	DEBUG("On game sec");
-	hal_display_game(hal_timer_left_sec(), red, green, current_player, 0);	
-	return 0;	
+	hal_display_game(hal_timer_left_sec(), red, green, current_player, 0);
+	return 0;
 }
 
 int on_game_red(void* arg)
 {
-	DEBUG("On game red");	
+	DEBUG("On game red");
 	current_player = PLAYER_RED;
 	hal_led_light(PLAYER_RED, 1);
-	hal_led_light(PLAYER_GREEN, 0);	
-	hal_display_game(hal_timer_left_sec(), red, green, current_player, 0);	
+	hal_led_light(PLAYER_GREEN, 0);
+	hal_display_game(hal_timer_left_sec(), red, green, current_player, 0);
 	return 0;
 }
 
@@ -235,8 +235,8 @@ int on_game_green(void* arg)
 	DEBUG("On game green");
 	current_player = PLAYER_GREEN;
 	hal_led_light(PLAYER_RED, 0);
-	hal_led_light(PLAYER_GREEN, 1);	
-	hal_display_game(hal_timer_left_sec(), red, green, current_player, 0);	
+	hal_led_light(PLAYER_GREEN, 1);
+	hal_display_game(hal_timer_left_sec(), red, green, current_player, 0);
 	return 0;
 }
 
@@ -244,15 +244,15 @@ int on_game_red_sec(void* arg)
 {
 	DEBUG("On game red sec");
 	red += 1;
-	hal_display_game(hal_timer_left_sec(), red, green, current_player, 0);	
-	return 0;	
+	hal_display_game(hal_timer_left_sec(), red, green, current_player, 0);
+	return 0;
 }
 
 int on_game_green_sec(void* arg)
 {
 	DEBUG("On game green sec");
 	green += 1;
-	hal_display_game(hal_timer_left_sec(), red, green, current_player, 0);	
+	hal_display_game(hal_timer_left_sec(), red, green, current_player, 0);
 	return 0;
 }
 
@@ -381,7 +381,7 @@ Entry entries[] = {
 	{stResults,  &on_results_init},
 	{stTie,      &on_tie_init},
 	{stRedWon,   &on_red_won_init},
-	{stGreenWon, &on_green_won_init},	
+	{stGreenWon, &on_green_won_init},
 };
 size_t entries_count = sizeof(entries) / sizeof(Entry);
 
@@ -401,28 +401,28 @@ size_t initial_transitions_count = sizeof(initial_transitions) / sizeof(InitialT
 /* The transition graph */
 Transition transitions[] = {
 	{stError,     evTimer1Sec,   NULL, stError,     &on_error_sec},
-	
+
 	/* Setup state */
 	{stSetup,     evButtonLeft,  NULL, stSetup,     &on_setup_left},
 	{stSetup,     evButtonRight, NULL, stSetup,     &on_setup_right},
 	{stSetup,     evButtonOK,    NULL, stGame,      NULL},
-	
+
 	/* Game state */
 	{stGame,      evTimer,       NULL, stResults,   &on_game_timer},
-	
+
 	/* GameWait state */
 	{stGameWait,  evTimer1Sec,   NULL, stGameWait,  &on_game_sec},
 	{stGameWait,  evButtonRed,   NULL, stGameRed,   &on_game_red},
 	{stGameWait,  evButtonGreen, NULL, stGameGreen, &on_game_green},
-	
+
 	/* GameRed state */
 	{stGameRed,   evTimer1Sec,   NULL, stGameRed,   &on_game_red_sec},
 	{stGameRed,   evButtonGreen, NULL, stGameGreen, &on_game_green},
-	
+
 	/* GameGreen state */
 	{stGameGreen, evTimer1Sec,   NULL, stGameGreen, &on_game_green_sec},
 	{stGameGreen, evButtonRed,   NULL, stGameRed,   &on_game_red},
-	
+
 	/* Results state */
 	{stResults,   evButtonOK,    NULL, stSetup,     &on_restart},
 	{stResults,   evTimer1Sec,   NULL, stResults,   &on_end_timer},
@@ -472,7 +472,7 @@ void set_error_state(char* format, ...)
 		if (entries[i].state == stError && entries[i].handler) {
 			(*(entries[i].handler))((void*)error_string);
 		}
-	}	
+	}
 	the_state = stError;
 }
 
@@ -485,7 +485,7 @@ void set_error_state(char* format, ...)
 bool get_initial_target(SMState composite_state, SMState* target, Handler* handler)
 {
 	SMState else_target = NO_PARENT;
-	
+
 	/* First pass: evaluate all guarded initial transitions */
 	for (size_t i = 0; i < initial_transitions_count; i++) {
 		if (initial_transitions[i].source_state == composite_state) {
@@ -504,7 +504,7 @@ bool get_initial_target(SMState composite_state, SMState* target, Handler* handl
  			}
  		}
  	}
-	
+
 	/* Second pass: use [else] or unconditional branch if no guard matched */
 	if (else_target != NO_PARENT) {
 		DEBUG_("Initial transition using [else] branch, target: ");
@@ -523,7 +523,7 @@ void process_initial_transitions(SMState s, void* arg)
 {
 	SMState target;
 	Handler handler = NULL;
-	
+
 	if (get_initial_target(s, &target, &handler)) {
 
 		DEBUG_("Processing initial transition from ");
@@ -532,7 +532,7 @@ void process_initial_transitions(SMState s, void* arg)
 		DEBUG(int(target));
 
 		int result = 0;
-		
+
 		if (handler) {
 			result = (*handler)(NULL);
 		}
@@ -556,7 +556,7 @@ void build_exit_path(SMState source, SMState target, SMState* path, size_t* path
 {
 	*path_len = 0;
 	SMState current = source;
-	
+
 	/* Build exit path until we reach a common ancestor */
 	while (current != NO_PARENT) {
 		/* Check if target is a child of current */
@@ -572,14 +572,14 @@ void transition_exit_state(SMState s_from, SMState s_to, void* arg)
 {
 	DEBUG_("State transition from: ");
 	DEBUG(int(s_from));
-	
+
 	SMState source = s_from;
 	SMState target = s_to;
 	SMState path[MAX_STATE_HIERARCHY_DEPTH];
 	size_t path_len = 0;
 
 	build_exit_path(source, target, path, &path_len);
-	
+
 	/* Execute exit actions (from innermost to outermost) */
 	for (size_t i = 0; i < path_len; i++) {
 		DEBUG_("Exiting state: ");
@@ -600,7 +600,7 @@ void build_entry_path(SMState source, SMState target, SMState* path, size_t* pat
 	SMState temp_path[MAX_STATE_HIERARCHY_DEPTH];
 	size_t temp_len = 0;
 	SMState current = target;
-	
+
 	/* Build path backwards from target to LCA */
 	while (current != NO_PARENT) {
 		temp_path[temp_len++] = current;
@@ -610,7 +610,7 @@ void build_entry_path(SMState source, SMState target, SMState* path, size_t* pat
 		}
 		current = get_parent_state(current);
 	}
-	
+
 	/* Reverse the path */
 	for (size_t i = 0; i < temp_len; i++) {
 		path[i] = temp_path[temp_len - 1 - i];
@@ -627,9 +627,9 @@ void transition_enter_state(SMState s_to, SMState s_from, void* arg, int skip_pa
 	SMState target = s_to;
 	SMState path[MAX_STATE_HIERARCHY_DEPTH];
 	size_t path_len = 0;
-	
+
 	build_entry_path(source, target, path, &path_len);
-	
+
 	/* Execute entry actions (from outermost to innermost) */
 	for (size_t i = 0; i < path_len; i++) {
 		if (skip_parent) {
@@ -647,7 +647,7 @@ void transition_enter_state(SMState s_to, SMState s_from, void* arg, int skip_pa
 			return;
 		}
 	}
-	
+
 	the_state = s_to;
 
 	if (is_composite_state(the_state)) {
@@ -663,7 +663,7 @@ void process_events(int events)
 {
 	/* Try to find transition from current state or its ancestors */
 	SMState current = the_state;
-	
+
 	while (current != NO_PARENT) {
 		/* Check all transitions with matching source and event */
 		for (size_t i = 0; i < transitions_count; i++) {
@@ -674,7 +674,7 @@ void process_events(int events)
 						continue; /* Guard failed, try next transition */
 					}
 				}
-				
+
 				/* Guard passed (or no guard) - take this transition */
 				SMState new_state = transitions[i].target_state;
 
@@ -684,10 +684,10 @@ void process_events(int events)
 
 				Handler handler = transitions[i].handler;
 				int result = 0;
-				
+
 				if (handler) {
 					result = (*handler)(NULL);
-				}				
+				}
 				if (result) {
 					set_error_state("Error: %d", result);
 					return ;
@@ -697,12 +697,12 @@ void process_events(int events)
 					transition_enter_state(new_state, current, NULL, 0);
 					return;
 				}
-				
+
 				/* Transition taken (even if to same state), don't check other transitions */
 				return;
 			}
 		}
-		
+
 		/* Move up the hierarchy to check parent state transitions */
 		current = get_parent_state(current);
 	}
@@ -712,7 +712,7 @@ void setup()
 {
 	DEBUG_BEGIN();
 	DEBUG("Game Box Started");
-	
+
 	hal_led_init();
 	hal_display_init();
 	hal_audio_init();
@@ -720,7 +720,7 @@ void setup()
 	hal_timer_init();
 
 	time_mode = 5 * 60;
-	
+
 	transition_enter_state(stSetup, stSetup, NULL, 0);
 }
 

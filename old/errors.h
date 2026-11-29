@@ -1,7 +1,7 @@
 /* -----------------------------------------------------------------------------
  * The Game Timer Box
  * -----------------------------------------------------------------------------
- * 
+ *
  * The debug output
  *
  * Copyright (C) 2026 Alexey Fedoseev <aleksey@fedoseev.net>
@@ -10,7 +10,7 @@
  * modify it under the terms of the GNU Lesser General Public
  * License as published by the Free Software Foundation; either
  * version 3 of the License, or (at your option) any later version.
- * 
+ *
  * This program is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
@@ -33,7 +33,7 @@
 #else
    #define DEBUG_BEGIN()
    #define DEBUG_(a)
-   #define DEBUG(a)   
+   #define DEBUG(a)
 #endif
 
 #endif
