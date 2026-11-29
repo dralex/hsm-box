@@ -28,4 +28,7 @@
 #define PLAYER_RED    0
 #define PLAYER_GREEN  1
 
+/* The longest game, s: the setup screen shows mm:ss */
+#define SETUP_TIME_MAX (60 * 60)
+
 #endif

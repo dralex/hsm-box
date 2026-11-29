@@ -1,0 +1,117 @@
+ENTER Setup
+hal_led_light(0, 0)
+hal_led_light(1, 0)
+hal_display_setup(300)
+> KEY_RIGHT
+hal_display_setup(360)
+> KEY_RIGHT
+hal_display_setup(420)
+> KEY_RIGHT
+hal_display_setup(480)
+> KEY_RIGHT
+hal_display_setup(540)
+> KEY_RIGHT
+hal_display_setup(600)
+> KEY_RIGHT
+hal_display_setup(660)
+> KEY_RIGHT
+hal_display_setup(720)
+> KEY_RIGHT
+hal_display_setup(780)
+> KEY_RIGHT
+hal_display_setup(840)
+> KEY_RIGHT
+hal_display_setup(900)
+> KEY_RIGHT
+hal_display_setup(960)
+> KEY_RIGHT
+hal_display_setup(1020)
+> KEY_RIGHT
+hal_display_setup(1080)
+> KEY_RIGHT
+hal_display_setup(1140)
+> KEY_RIGHT
+hal_display_setup(1200)
+> KEY_RIGHT
+hal_display_setup(1260)
+> KEY_RIGHT
+hal_display_setup(1320)
+> KEY_RIGHT
+hal_display_setup(1380)
+> KEY_RIGHT
+hal_display_setup(1440)
+> KEY_RIGHT
+hal_display_setup(1500)
+> KEY_RIGHT
+hal_display_setup(1560)
+> KEY_RIGHT
+hal_display_setup(1620)
+> KEY_RIGHT
+hal_display_setup(1680)
+> KEY_RIGHT
+hal_display_setup(1740)
+> KEY_RIGHT
+hal_display_setup(1800)
+> KEY_RIGHT
+hal_display_setup(1860)
+> KEY_RIGHT
+hal_display_setup(1920)
+> KEY_RIGHT
+hal_display_setup(1980)
+> KEY_RIGHT
+hal_display_setup(2040)
+> KEY_RIGHT
+hal_display_setup(2100)
+> KEY_RIGHT
+hal_display_setup(2160)
+> KEY_RIGHT
+hal_display_setup(2220)
+> KEY_RIGHT
+hal_display_setup(2280)
+> KEY_RIGHT
+hal_display_setup(2340)
+> KEY_RIGHT
+hal_display_setup(2400)
+> KEY_RIGHT
+hal_display_setup(2460)
+> KEY_RIGHT
+hal_display_setup(2520)
+> KEY_RIGHT
+hal_display_setup(2580)
+> KEY_RIGHT
+hal_display_setup(2640)
+> KEY_RIGHT
+hal_display_setup(2700)
+> KEY_RIGHT
+hal_display_setup(2760)
+> KEY_RIGHT
+hal_display_setup(2820)
+> KEY_RIGHT
+hal_display_setup(2880)
+> KEY_RIGHT
+hal_display_setup(2940)
+> KEY_RIGHT
+hal_display_setup(3000)
+> KEY_RIGHT
+hal_display_setup(3060)
+> KEY_RIGHT
+hal_display_setup(3120)
+> KEY_RIGHT
+hal_display_setup(3180)
+> KEY_RIGHT
+hal_display_setup(3240)
+> KEY_RIGHT
+hal_display_setup(3300)
+> KEY_RIGHT
+hal_display_setup(3360)
+> KEY_RIGHT
+hal_display_setup(3420)
+> KEY_RIGHT
+hal_display_setup(3480)
+> KEY_RIGHT
+hal_display_setup(3540)
+> KEY_RIGHT
+hal_display_setup(3600)
+> KEY_RIGHT
+> KEY_LEFT
+hal_display_setup(3540)

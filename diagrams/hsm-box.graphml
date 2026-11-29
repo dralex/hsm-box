@@ -68,7 +68,7 @@ KEY_LEFT [time_mode &gt; 60]/
 time_mode -= 60;
 hal_display_setup(time_mode);
 
-KEY_RIGHT/
+KEY_RIGHT [time_mode &lt; SETUP_TIME_MAX]/
 time_mode += 60;
 hal_display_setup(time_mode);
 </data>
