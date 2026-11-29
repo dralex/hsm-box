@@ -18,6 +18,7 @@ hal_display_setup(60)
 > KEY_OK
 EXIT Setup
 ENTER Game
+hal_audio_play_start()
 hal_display_game(0, 0, -1) left 60 s
 ENTER Wait
 > +1000
@@ -166,6 +167,7 @@ EVENT TIMER_ELAPSED
 EXIT Red
 EXIT Game
 ENTER Results
+hal_audio_play_final()
 hal_display_final(56, 3)
 ENTER Red Won
 hal_led_light(0, 1)
@@ -185,6 +187,7 @@ hal_display_setup(60)
 > KEY_OK
 EXIT Setup
 ENTER Game
+hal_audio_play_start()
 hal_display_game(0, 0, -1) left 60 s
 ENTER Wait
 > +60000
@@ -312,6 +315,7 @@ EVENT TIMER_ELAPSED
 EXIT Wait
 EXIT Game
 ENTER Results
+hal_audio_play_final()
 hal_display_final(0, 0)
 ENTER Tie
 > KEY_OK
