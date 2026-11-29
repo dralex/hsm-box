@@ -3,16 +3,13 @@ hal_led_light(0, 0)
 hal_led_light(1, 0)
 hal_display_setup(300)
 > KEY_LEFT
-hal_display_setup(240)
-> KEY_LEFT
 hal_display_setup(180)
-> KEY_LEFT
-hal_display_setup(120)
 > KEY_LEFT
 hal_display_setup(60)
 > KEY_LEFT
+hal_display_setup(60)
 > KEY_RIGHT
-hal_display_setup(120)
+hal_display_setup(180)
 > KEY_LEFT
 hal_display_setup(60)
 > KEY_OK

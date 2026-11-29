@@ -1,6 +1,4 @@
-# the time: 300 s down to 60 s, the fifth KEY_LEFT is refused by the guard
-KEY_LEFT
-KEY_LEFT
+# the time: 300 s, 180 s, 60 s; KEY_LEFT keeps 60 s
 KEY_LEFT
 KEY_LEFT
 KEY_LEFT

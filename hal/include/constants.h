@@ -28,7 +28,11 @@
 #define PLAYER_RED    0
 #define PLAYER_GREEN  1
 
-/* The longest game, s: the setup screen shows mm:ss */
-#define SETUP_TIME_MAX (60 * 60)
+/* The game times of the setup, s: 1, 3, 5 minutes, then 5-minute steps below an hour */
+#define SETUP_TIME_MIN      (1 * 60)
+#define SETUP_TIME_SHORT    (3 * 60)
+#define SETUP_TIME_DEFAULT  (5 * 60)
+#define SETUP_TIME_STEP     (5 * 60)
+#define SETUP_TIME_LIMIT    (60 * 60)
 
 #endif

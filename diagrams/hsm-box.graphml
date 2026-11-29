@@ -52,9 +52,36 @@ platformLanguage/ C</data>
       <data key="dNote">formal</data>
       <data key="dName">Global Initialization</data>
       <data key="dData">int time_mode;
-int red, green;</data>
+int red, green;
+
+/* The setup steps of the box: 1, 3, 5 minutes,
+   then by 5 minutes up to 55 */
+static int setup_time_less(int seconds)
+{
+    if (seconds &lt;= SETUP_TIME_SHORT) {
+        return SETUP_TIME_MIN;
+    }
+    if (seconds == SETUP_TIME_DEFAULT) {
+        return SETUP_TIME_SHORT;
+    }
+    return seconds - SETUP_TIME_STEP;
+}
+
+static int setup_time_more(int seconds)
+{
+    if (seconds == SETUP_TIME_MIN) {
+        return SETUP_TIME_SHORT;
+    }
+    if (seconds == SETUP_TIME_SHORT) {
+        return SETUP_TIME_DEFAULT;
+    }
+    if (seconds &lt; SETUP_TIME_LIMIT - SETUP_TIME_STEP) {
+        return seconds + SETUP_TIME_STEP;
+    }
+    return seconds;
+}</data>
       <data key="dGeometry">
-        <rect x="-400.000000" y="100.000000" width="350.000000" height="100.000000"/>
+        <rect x="-400.000000" y="100.000000" width="350.000000" height="550.000000"/>
       </data>
     </node>
     <node id="n0">
@@ -64,12 +91,12 @@ hal_led_light(PLAYER_RED, 0);
 hal_led_light(PLAYER_GREEN, 0);
 hal_display_setup(time_mode);
 
-KEY_LEFT [time_mode &gt; 60]/
-time_mode -= 60;
+KEY_LEFT/
+time_mode = setup_time_less(time_mode);
 hal_display_setup(time_mode);
 
-KEY_RIGHT [time_mode &lt; SETUP_TIME_MAX]/
-time_mode += 60;
+KEY_RIGHT/
+time_mode = setup_time_more(time_mode);
 hal_display_setup(time_mode);
 </data>
       <data key="dGeometry">
@@ -225,7 +252,7 @@ hal_led_toggle(PLAYER_GREEN);
     </edge>
     <edge id="n3-n0" source="n3" target="n0">
       <data key="dData">/
-time_mode = 300;
+time_mode = SETUP_TIME_DEFAULT;
 </data>
       <data key="dLabelGeometry">
         <rect x="104.226587" y="25.749037" width="197.612385" height="27.000000"/>
