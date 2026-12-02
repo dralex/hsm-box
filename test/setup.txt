@@ -1,8 +1,11 @@
 ENTER Setup
 hal_led_light(0, 0)
 hal_led_light(1, 0)
+ENTER 5 minutes
 hal_display_setup(300)
 > KEY_RIGHT
+EXIT 5 minutes
+ENTER 5 minutes plus
 hal_display_setup(600)
 > KEY_RIGHT
 hal_display_setup(900)
@@ -43,14 +46,24 @@ hal_display_setup(900)
 > KEY_LEFT
 hal_display_setup(600)
 > KEY_LEFT
+EXIT 5 minutes plus
+ENTER 5 minutes
 hal_display_setup(300)
 > KEY_LEFT
+EXIT 5 minutes
+ENTER 3 minutes
 hal_display_setup(180)
 > KEY_LEFT
+EXIT 3 minutes
+ENTER 1 minute
 hal_display_setup(60)
 > KEY_LEFT
 hal_display_setup(60)
 > KEY_RIGHT
+EXIT 1 minute
+ENTER 3 minutes
 hal_display_setup(180)
 > KEY_RIGHT
+EXIT 3 minutes
+ENTER 5 minutes
 hal_display_setup(300)

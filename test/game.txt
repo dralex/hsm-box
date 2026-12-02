@@ -1,18 +1,28 @@
 ENTER Setup
 hal_led_light(0, 0)
 hal_led_light(1, 0)
+ENTER 5 minutes
 hal_display_setup(300)
 > KEY_LEFT
+EXIT 5 minutes
+ENTER 3 minutes
 hal_display_setup(180)
 > KEY_LEFT
+EXIT 3 minutes
+ENTER 1 minute
 hal_display_setup(60)
 > KEY_LEFT
 hal_display_setup(60)
 > KEY_RIGHT
+EXIT 1 minute
+ENTER 3 minutes
 hal_display_setup(180)
 > KEY_LEFT
+EXIT 3 minutes
+ENTER 1 minute
 hal_display_setup(60)
 > KEY_OK
+EXIT 1 minute
 EXIT Setup
 ENTER Game
 hal_display_game_start()
@@ -182,8 +192,10 @@ EXIT Results
 ENTER Setup
 hal_led_light(0, 0)
 hal_led_light(1, 0)
+ENTER 1 minute
 hal_display_setup(60)
 > KEY_OK
+EXIT 1 minute
 EXIT Setup
 ENTER Game
 hal_display_game_start()
@@ -325,4 +337,5 @@ EXIT Results
 ENTER Setup
 hal_led_light(0, 0)
 hal_led_light(1, 0)
+ENTER 1 minute
 hal_display_setup(60)
