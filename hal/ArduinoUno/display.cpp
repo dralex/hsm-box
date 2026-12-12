@@ -27,10 +27,10 @@
 #include <stdio.h>
 
 #include "constants.h"
+#include "cyb_config.h"
 #include "cyb_timer.h"
 #include "display.h"
 
-#define LCD_DEVICE       0x27
 #define LCD_COLUMNS      16
 #define LCD_ROWS         2
 #define MS_IN_SECOND     1000UL
@@ -39,7 +39,7 @@
 enum Screen { SCREEN_NONE, SCREEN_SETUP, SCREEN_GAME_START, SCREEN_GAME, SCREEN_FINAL_START,
               SCREEN_FINAL, SCREEN_ERROR };
 
-static LCD_I2C lcd(LCD_DEVICE, LCD_COLUMNS, LCD_ROWS);
+static LCD_I2C lcd(BOX_LCD_ADDRESS, LCD_COLUMNS, LCD_ROWS);
 static Screen screen = SCREEN_NONE;
 
 static void time_to_buffer(char* buffer, size_t size, int sec)

@@ -25,18 +25,18 @@
 
 #include "constants.h"
 #include "light.h"
-#include "ports.h"
+#include "cyb_config.h"
 
 static int red_led_state, green_led_state;
 
 void hal_led_init(void)
 {
-	pinMode(PORT_LED_RED, OUTPUT);
-	pinMode(PORT_LED_GREEN, OUTPUT);
+	pinMode(BOX_PIN_LED_RED, OUTPUT);
+	pinMode(BOX_PIN_LED_GREEN, OUTPUT);
 
 	// Turned off by default
-	digitalWrite(PORT_LED_RED, LOW);
-	digitalWrite(PORT_LED_GREEN, LOW);
+	digitalWrite(BOX_PIN_LED_RED, LOW);
+	digitalWrite(BOX_PIN_LED_GREEN, LOW);
 
 	red_led_state = green_led_state = 0;
 }
@@ -46,10 +46,10 @@ void hal_led_light(int player, int on)
 	int port;
 	int *state;
 	if (player == PLAYER_RED) {
-		port = PORT_LED_RED;
+		port = BOX_PIN_LED_RED;
 		state = &red_led_state;
 	} else {
-		port = PORT_LED_GREEN;
+		port = BOX_PIN_LED_GREEN;
 		state = &green_led_state;
 	}
 	*state = on ? 1 : 0;

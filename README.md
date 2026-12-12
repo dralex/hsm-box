@@ -17,11 +17,36 @@ box HAL and reacts to its events:
 ```
  hal/include/*.h          the C interface the diagram uses: hal_led_*, hal_display_*,
                           hal_audio_*, the KEY_* events of the buttons
- hal/ArduinoUno/          the HAL of the box: the pins, the LCD, the speaker, the buttons;
+ hal/ArduinoUno/          the HAL of the box: the LEDs, the LCD, the speaker, the buttons;
                           errors.c shows an error of the dispatcher and stops the box
  hal/LinuxConsole/        the test HAL: the calls printed, the keys typed in the console
- hal/<platform>.json      the HAL description read by hsm-to-c
+ hal/<platform>.json      the HAL description read by hsm-to-c, the parameters of the
+                          modules: the pins, the LCD address, the debounce time
 ```
+
+The wiring of the box is in the diagram: a `CGML_COMPONENT` comment of a
+module sets its parameters, and `hsm-to-c` writes them into the generated
+`cyb_config.h` the HAL includes. CyberiadaPro shows the comments in the element tree and the
+properties (on the canvas: View > Component comments):
+
+```
+ CGML_COMPONENT buttons          cyb_config.h
+ type/ buttons                   #define BOX_PIN_BUTTON_RED 5
+ pinRed/ 5                       #define BOX_PIN_BUTTON_GREEN 6
+ pinGreen/ 6                     ...
+ ...                             #define BOX_BUTTON_DEBOUNCE_MS 50UL   (the default)
+```
+
+| Component | Parameter | Pin, value |
+|---|---|---|
+| `light` | `pinRed`, `pinGreen` | the LEDs: D2, D4 |
+| `audio` | `pin`, `pinPower` | the sound player: D3, its power D10 |
+| `buttons` | `pinRed`, `pinGreen`, `pinOk`, `pinLeft`, `pinRight` | D5, D6, D7, D8, D9 |
+| `buttons` | `debounceMs` | 50 ms by default |
+| `display` | `address` | the I2C address of the LCD: 0x27 (PCF8574), 0x3F (PCF8574A) |
+
+The pins have no defaults: a diagram of the box must set them. On the Linux
+console the pins are left out, the test HAL has none.
 
 The timer and the `TIME_TICK_1S`, `TIMER_ELAPSED` events come from the platform
 HAL of `hsm-to-c`. Build and upload the program, or export it for the Arduino
@@ -65,7 +90,8 @@ The electric circuit diagram will be published soon.
 
 ## Requirements
 
-* hsm-to-c and hsm-dispatcher-c: https://github.com/dralex/hsm-to-c/
+* hsm-to-c and hsm-dispatcher-c: https://github.com/dralex/hsm-to-c/ (after
+  0.1.0: the component parameters)
 * the Arduino Uno toolchain, either of (taken by `hsmc-build` as found):
   * arduino-cli with the `arduino:avr` core;
   * the Ubuntu packages (20.04 and later):

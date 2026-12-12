@@ -50,6 +50,46 @@ transitionOrder/ actionFirst
 
 eventPropagation/ block</data>
     </node>
+    <node id="clight">
+      <data key="dNote">formal</data>
+      <data key="dName">CGML_COMPONENT light</data>
+      <data key="dData">type/ light
+
+pinRed/ 2
+
+pinGreen/ 4</data>
+    </node>
+    <node id="cdisplay">
+      <data key="dNote">formal</data>
+      <data key="dName">CGML_COMPONENT display</data>
+      <data key="dData">type/ display
+
+address/ 0x27</data>
+    </node>
+    <node id="caudio">
+      <data key="dNote">formal</data>
+      <data key="dName">CGML_COMPONENT audio</data>
+      <data key="dData">type/ audio
+
+pin/ 3
+
+pinPower/ 10</data>
+    </node>
+    <node id="cbuttons">
+      <data key="dNote">formal</data>
+      <data key="dName">CGML_COMPONENT buttons</data>
+      <data key="dData">type/ buttons
+
+pinRed/ 5
+
+pinGreen/ 6
+
+pinOk/ 7
+
+pinLeft/ 8
+
+pinRight/ 9</data>
+    </node>
     <node id="nInit">
       <data key="dNote">formal</data>
       <data key="dName">Global Initialization</data>

@@ -25,7 +25,7 @@
 #include <stddef.h>
 
 #include "audio.h"
-#include "ports.h"
+#include "cyb_config.h"
 
 #define START_DELAY     100
 
@@ -50,9 +50,9 @@ static const int final_melody[] = {NOTE_E, 100, NOTE_F, 100, NOTE_F, 100,
 static void play_note(size_t note_index, int length)
 {
 	for (int i = 0; i < length; i++) {
-		digitalWrite(PORT_AUDIO, HIGH);
+		digitalWrite(BOX_PIN_AUDIO, HIGH);
 		delayMicroseconds(notes_tab[note_index]);
-		digitalWrite(PORT_AUDIO, LOW);
+		digitalWrite(BOX_PIN_AUDIO, LOW);
 		delayMicroseconds(notes_tab[note_index]);
 	}
 }
@@ -73,7 +73,7 @@ static void play_melody(const int* melody, size_t melody_size)
 
 static void power(int on)
 {
-	digitalWrite(PORT_AUDIO_POWER, on ? HIGH : LOW);
+	digitalWrite(BOX_PIN_AUDIO_POWER, on ? HIGH : LOW);
 	if (on) {
 		delay(START_DELAY);
 	}
@@ -81,9 +81,9 @@ static void power(int on)
 
 void hal_audio_init(void)
 {
-	pinMode(PORT_AUDIO, OUTPUT);
-	pinMode(PORT_AUDIO_POWER, OUTPUT);
-	digitalWrite(PORT_AUDIO, LOW);
+	pinMode(BOX_PIN_AUDIO, OUTPUT);
+	pinMode(BOX_PIN_AUDIO_POWER, OUTPUT);
+	digitalWrite(BOX_PIN_AUDIO, LOW);
 }
 
 void hal_audio_play_start(void)

@@ -25,15 +25,17 @@
 #include <stddef.h>
 
 #include "buttons.h"
-#include "ports.h"
+#include "cyb_config.h"
 #include "sm.h"
 
-#define BUTTON_TIMEOUT    50
-
-/* The buttons on the ports from PORT_BUTTON_RED on, in this order */
-static const CybSignal button_signals[] = {KEY_RED_SIG, KEY_GREEN_SIG, KEY_OK_SIG,
-                                           KEY_LEFT_SIG, KEY_RIGHT_SIG};
-#define BUTTONS (sizeof(button_signals) / sizeof(button_signals[0]))
+/* The pins of the buttons, set by the diagram, and their events */
+static const struct {
+	uint8_t pin;
+	CybSignal signal;
+} buttons[] = {{BOX_PIN_BUTTON_RED, KEY_RED_SIG}, {BOX_PIN_BUTTON_GREEN, KEY_GREEN_SIG},
+               {BOX_PIN_BUTTON_OK, KEY_OK_SIG}, {BOX_PIN_BUTTON_LEFT, KEY_LEFT_SIG},
+               {BOX_PIN_BUTTON_RIGHT, KEY_RIGHT_SIG}};
+#define BUTTONS (sizeof(buttons) / sizeof(buttons[0]))
 
 static int button_states[BUTTONS];
 static uint32_t button_times[BUTTONS];
@@ -41,7 +43,7 @@ static uint32_t button_times[BUTTONS];
 void hal_buttons_init(void)
 {
 	for (size_t i = 0; i < BUTTONS; i++) {
-		pinMode(PORT_BUTTON_RED + i, INPUT);
+		pinMode(buttons[i].pin, INPUT);
 		button_times[i] = 0;
 		button_states[i] = 0;
 	}
@@ -51,13 +53,13 @@ void hal_buttons_scan(void)
 {
 	uint32_t ms = millis();
 	for (size_t i = 0; i < BUTTONS; i++) {
-		int state = digitalRead(PORT_BUTTON_RED + i) == HIGH;
+		int state = digitalRead(buttons[i].pin) == HIGH;
 		// A change counts when the previous one is older than the bounce
-		if (state != button_states[i] && ms - button_times[i] >= BUTTON_TIMEOUT) {
+		if (state != button_states[i] && ms - button_times[i] >= BOX_BUTTON_DEBOUNCE_MS) {
 			button_states[i] = state;
 			button_times[i] = ms;
 			if (state && !the_sm_finished) {
-				SIGNAL_DISPATCH(&the_sm, button_signals[i]);
+				SIGNAL_DISPATCH(&the_sm, buttons[i].signal);
 			}
 		}
 	}

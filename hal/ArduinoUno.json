@@ -9,8 +9,7 @@
       "buildFiles": [
         "include/constants.h",
         "include/light.h",
-        "ArduinoUno/light.c",
-        "ArduinoUno/ports.h"
+        "ArduinoUno/light.c"
       ],
       "initializationFunction": "hal_led_init",
       "methods": {
@@ -33,6 +32,18 @@
               "type": "int"
             }
           ]
+        }
+      },
+      "parameters": {
+        "pinRed": {
+          "macro": "BOX_PIN_LED_RED",
+          "type": "int",
+          "description": "the pin of the red player's LED"
+        },
+        "pinGreen": {
+          "macro": "BOX_PIN_LED_GREEN",
+          "type": "int",
+          "description": "the pin of the green player's LED"
         }
       }
     },
@@ -95,7 +106,15 @@
       },
       "libraries": [
         "LCD_I2C"
-      ]
+      ],
+      "parameters": {
+        "address": {
+          "macro": "BOX_LCD_ADDRESS",
+          "type": "int",
+          "default": "0x27",
+          "description": "the I2C address of the LCD: 0x27 (PCF8574), 0x3F (PCF8574A)"
+        }
+      }
     },
     "audio": {
       "importFiles": [
@@ -109,6 +128,18 @@
       "methods": {
         "hal_audio_play_start": {},
         "hal_audio_play_final": {}
+      },
+      "parameters": {
+        "pin": {
+          "macro": "BOX_PIN_AUDIO",
+          "type": "int",
+          "description": "the pin of the sound player"
+        },
+        "pinPower": {
+          "macro": "BOX_PIN_AUDIO_POWER",
+          "type": "int",
+          "description": "the pin powering the sound player"
+        }
       }
     },
     "buttons": {
@@ -117,8 +148,7 @@
       ],
       "buildFiles": [
         "include/buttons.h",
-        "ArduinoUno/buttons.c",
-        "ArduinoUno/ports.h"
+        "ArduinoUno/buttons.c"
       ],
       "initializationFunction": "hal_buttons_init",
       "loopActions": [
@@ -139,6 +169,39 @@
         },
         "KEY_RIGHT": {
           "description": "the right button"
+        }
+      },
+      "parameters": {
+        "pinRed": {
+          "macro": "BOX_PIN_BUTTON_RED",
+          "type": "int",
+          "description": "the pin of the red player's button"
+        },
+        "pinGreen": {
+          "macro": "BOX_PIN_BUTTON_GREEN",
+          "type": "int",
+          "description": "the pin of the green player's button"
+        },
+        "pinOk": {
+          "macro": "BOX_PIN_BUTTON_OK",
+          "type": "int",
+          "description": "the pin of the OK button"
+        },
+        "pinLeft": {
+          "macro": "BOX_PIN_BUTTON_LEFT",
+          "type": "int",
+          "description": "the pin of the left button"
+        },
+        "pinRight": {
+          "macro": "BOX_PIN_BUTTON_RIGHT",
+          "type": "int",
+          "description": "the pin of the right button"
+        },
+        "debounceMs": {
+          "macro": "BOX_BUTTON_DEBOUNCE_MS",
+          "type": "unsigned long",
+          "default": 50,
+          "description": "a change of a button counts this long after the last one, ms"
         }
       }
     },
