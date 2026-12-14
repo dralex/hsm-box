@@ -1,6 +1,8 @@
 # The Game Timer Box
 
-The simple game timer box based on Arduino and HSM logic.
+The simple game timer box based on Arduino and HSM logic. The repository is a Cyberiada
+project: [CYBERIADA.md](CYBERIADA.md) links the architecture of the box, its program and its
+values.
 
 The code is distributed under the GNU Public License (version 3).
 

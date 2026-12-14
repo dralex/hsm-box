@@ -1,0 +1,19 @@
+{
+    "format": "Cyberiada-Data-0.1",
+    "quantities": {
+        "T": {"tex": "T", "title": "The length of a match, chosen at the setup", "unit": "s",
+              "kind": "observed", "range": [60, 3300]},
+        "T_max": {"tex": "T_{max}", "title": "The longest match", "unit": "s", "kind": "method",
+                  "value": 3300},
+        "t_r": {"tex": "t_r", "title": "The time of the red player", "unit": "s",
+                "kind": "derived", "range": [0, 3300]},
+        "t_g": {"tex": "t_g", "title": "The time of the green player", "unit": "s",
+                "kind": "derived", "range": [0, 3300]}
+    },
+    "code": {
+        "TIME_LIMIT_S": {"quantity": "T_max", "role": "constant", "type": "int", "unit": "s"},
+        "time_mode": {"quantity": "T", "role": "variable", "type": "int", "unit": "s"},
+        "red": {"quantity": "t_r", "role": "variable", "type": "int", "unit": "s"},
+        "green": {"quantity": "t_g", "role": "variable", "type": "int", "unit": "s"}
+    }
+}
