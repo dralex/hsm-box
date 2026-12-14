@@ -2,7 +2,8 @@
  * The Game Timer Box
  * -----------------------------------------------------------------------------
  *
- * The HAL on Arduino Uno: the errors of the dispatcher shown, the box stopped
+ * The HAL on Arduino Uno: the errors of the dispatcher shown on the parts display,
+ * ledRed, ledGreen of the diagram, the box stopped
  *
  * Copyright (C) 2026 Alexey Fedoseev <aleksey@fedoseev.net>
  *
@@ -24,10 +25,8 @@
 #include <Arduino.h>
 #include <stddef.h>
 
-#include "constants.h"
-#include "display.h"
+#include "cyb_parts.h"
 #include "errors.h"
-#include "light.h"
 #include "sm.h"
 
 #define BLINK_PERIOD 1000UL
@@ -42,9 +41,11 @@ static unsigned long blink_start;
 static void on_error(CybHsm *const me, int code)
 {
 	(void)(me);
-	hal_display_error(error_texts[code > 0 && (size_t)code < ERROR_TEXTS ? code : 0]);
-	hal_led_light(PLAYER_RED, 1);
-	hal_led_light(PLAYER_GREEN, 0);
+	display.clear();
+	display.print(0, 0, "Error:");
+	display.print(1, 0, error_texts[code > 0 && (size_t)code < ERROR_TEXTS ? code : 0]);
+	ledRed.on();
+	ledGreen.off();
 	// the box stops: the timer and the buttons dispatch nothing more
 	the_sm_finished = 1;
 	failed = 1;
@@ -61,7 +62,7 @@ void hal_errors_blink(void)
 {
 	if (failed && millis() - blink_start >= BLINK_PERIOD) {
 		blink_start += BLINK_PERIOD;
-		hal_led_toggle(PLAYER_RED);
-		hal_led_toggle(PLAYER_GREEN);
+		ledRed.toggle();
+		ledGreen.toggle();
 	}
 }

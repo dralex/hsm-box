@@ -50,60 +50,213 @@ transitionOrder/ actionFirst
 
 eventPropagation/ block</data>
     </node>
-    <node id="clight">
+    <node id="ckeyRed">
       <data key="dNote">formal</data>
-      <data key="dName">CGML_COMPONENT light</data>
-      <data key="dData">type/ light
+      <data key="dName">CGML_COMPONENT keyRed</data>
+      <data key="dData">type/ button
 
-pinRed/ 2
+name/ The red player's button
 
-pinGreen/ 4</data>
+pin/ 5
+
+activeHigh/ 1
+
+stableMs/ 50</data>
+    </node>
+    <node id="ckeyGreen">
+      <data key="dNote">formal</data>
+      <data key="dName">CGML_COMPONENT keyGreen</data>
+      <data key="dData">type/ button
+
+name/ The green player's button
+
+pin/ 6
+
+activeHigh/ 1
+
+stableMs/ 50</data>
+    </node>
+    <node id="ckeyOk">
+      <data key="dNote">formal</data>
+      <data key="dName">CGML_COMPONENT keyOk</data>
+      <data key="dData">type/ button
+
+name/ The OK button
+
+pin/ 7
+
+activeHigh/ 1
+
+stableMs/ 50</data>
+    </node>
+    <node id="ckeyLeft">
+      <data key="dNote">formal</data>
+      <data key="dName">CGML_COMPONENT keyLeft</data>
+      <data key="dData">type/ button
+
+name/ The left button
+
+pin/ 8
+
+activeHigh/ 1
+
+stableMs/ 50</data>
+    </node>
+    <node id="ckeyRight">
+      <data key="dNote">formal</data>
+      <data key="dName">CGML_COMPONENT keyRight</data>
+      <data key="dData">type/ button
+
+name/ The right button
+
+pin/ 9
+
+activeHigh/ 1
+
+stableMs/ 50</data>
+    </node>
+    <node id="cledRed">
+      <data key="dNote">formal</data>
+      <data key="dName">CGML_COMPONENT ledRed</data>
+      <data key="dData">type/ led
+
+name/ The red player's LED
+
+pin/ 2</data>
+    </node>
+    <node id="cledGreen">
+      <data key="dNote">formal</data>
+      <data key="dName">CGML_COMPONENT ledGreen</data>
+      <data key="dData">type/ led
+
+name/ The green player's LED
+
+pin/ 4</data>
     </node>
     <node id="cdisplay">
       <data key="dNote">formal</data>
       <data key="dName">CGML_COMPONENT display</data>
-      <data key="dData">type/ display
+      <data key="dData">type/ lcd1602-i2c
 
 address/ 0x27</data>
     </node>
-    <node id="caudio">
+    <node id="cspeaker">
       <data key="dNote">formal</data>
-      <data key="dName">CGML_COMPONENT audio</data>
-      <data key="dData">type/ audio
+      <data key="dName">CGML_COMPONENT speaker</data>
+      <data key="dData">type/ speaker
 
 pin/ 3
 
-pinPower/ 10</data>
+powerPin/ 10</data>
     </node>
-    <node id="cbuttons">
+    <node id="cconstants">
       <data key="dNote">formal</data>
-      <data key="dName">CGML_COMPONENT buttons</data>
-      <data key="dData">type/ buttons
+      <data key="dName">CGML_COMPONENT constants</data>
+      <data key="dData">type/ constants
 
-pinRed/ 5
-
-pinGreen/ 6
-
-pinOk/ 7
-
-pinLeft/ 8
-
-pinRight/ 9</data>
+TIME_LIMIT_S/ 3300</data>
     </node>
     <node id="nInit">
       <data key="dNote">formal</data>
       <data key="dName">Global Initialization</data>
-      <data key="dData">int time_mode;
-int red, green;</data>
+      <data key="dData">/* the length of a match, the time of each player, s */
+int time_mode;
+int red, green;
+
+enum Player { PLAYER_NONE = -1, PLAYER_RED, PLAYER_GREEN };
+
+#define MS_IN_SECOND 1000UL
+
+/* the screens: the display is cleared when another one is shown */
+enum Screen { SCREEN_NONE, SCREEN_SETUP, SCREEN_GAME_START, SCREEN_GAME,
+              SCREEN_FINAL_START, SCREEN_FINAL };
+static enum Screen screen = SCREEN_NONE;
+
+static void show(enum Screen next)
+{
+    if (screen != next) {
+        screen = next;
+        display.clear();
+    }
+}
+
+/* mm:ss from the column */
+static void show_time(int row, int col, int seconds)
+{
+    char text[] = "mm:ss";
+    text[0] = (char)('0' + seconds / 600 % 10);
+    text[1] = (char)('0' + seconds / 60 % 10);
+    text[3] = (char)('0' + seconds % 60 / 10);
+    text[4] = (char)('0' + seconds % 10);
+    display.print(row, col, text);
+}
+
+static void show_setup(int seconds)
+{
+    show(SCREEN_SETUP);
+    display.print(0, 0, "SETUP");
+    show_time(0, 7, seconds);
+    display.print(0, 13, "min");
+    display.print(1, 0, "Press 'OK'");
+}
+
+static void show_game(int player)
+{
+    show(SCREEN_GAME);
+    display.print(0, 0, player == PLAYER_RED ? "RED" : "Red");
+    show_time(0, 5, (int)(hal_timer_left() / MS_IN_SECOND));
+    display.print(0, 11, player == PLAYER_GREEN ? "GREEN" : "Green");
+    show_time(1, 0, red);
+    show_time(1, 11, green);
+}
+
+static void show_final(void)
+{
+    show(SCREEN_FINAL);
+    display.print(0, 0, red &gt; green ? "RED WON!!!" : green &gt; red ? "GREEN WON!!!" : "TIE!!!");
+    display.print(1, 0, "R");
+    show_time(1, 1, red);
+    display.print(1, 6, " vs G");
+    show_time(1, 11, green);
+}
+
+/* the periods of the notes, us; a note lasts 100 periods, a gap follows */
+#define C4 3822U
+#define E4 3032U
+#define F4 2862U
+#define G4 2550U
+#define A4 2272U
+#define B4 2024U
+#define PERIODS 100U
+#define GAP_MS 100U
+#define NOTE(period) {period, (period) * PERIODS / MS_IN_SECOND}
+#define NOTES(melody) (sizeof(melody) / sizeof((melody)[0]))
+
+static const unsigned start_melody[][2] = {NOTE(C4), NOTE(G4), NOTE(A4),
+                                           NOTE(G4), NOTE(A4), NOTE(B4)};
+static const unsigned final_melody[][2] = {NOTE(E4), NOTE(F4), NOTE(F4),
+                                           NOTE(E4), NOTE(G4), NOTE(C4)};
+
+/* the screen shown first: the melody blocks the loop */
+static void play(const unsigned (*melody)[2], size_t notes)
+{
+    display.flush();
+    speaker.on();
+    for (size_t i = 0; i &lt; notes; i++) {
+        speaker.tone(melody[i][0], melody[i][1]);
+        speaker.tone(0, GAP_MS);
+    }
+    speaker.off();
+}</data>
       <data key="dGeometry">
-        <rect x="25.000000" y="1025.000000" width="450.000000" height="175.000000"/>
+        <rect x="25.000000" y="1025.000000" width="850.000000" height="1350.000000"/>
       </data>
     </node>
     <node id="n0">
       <data key="dName">Setup</data>
       <data key="dData">entry/
-hal_led_light(PLAYER_RED, 0);
-hal_led_light(PLAYER_GREEN, 0);
+ledRed.off();
+ledGreen.off();
 </data>
       <data key="dGeometry">
         <rect x="25.000000" y="100.000000" width="800.000000" height="877.000000"/>
@@ -128,7 +281,7 @@ hal_led_light(PLAYER_GREEN, 0);
           <data key="dName">3 minutes</data>
           <data key="dData">entry/
 time_mode = 180;
-hal_display_setup(time_mode);
+show_setup(time_mode);
 </data>
           <data key="dGeometry">
             <rect x="200.000000" y="133.000000" width="350.000000" height="111.000000"/>
@@ -138,10 +291,10 @@ hal_display_setup(time_mode);
           <data key="dName">1 minute</data>
           <data key="dData">entry/
 time_mode = 60;
-hal_display_setup(time_mode);
+show_setup(time_mode);
 
-KEY_LEFT/
-hal_display_setup(time_mode);
+keyLeft.DOWN/
+show_setup(time_mode);
 </data>
           <data key="dGeometry">
             <rect x="25.000000" y="283.000000" width="325.000000" height="150.000000"/>
@@ -151,7 +304,7 @@ hal_display_setup(time_mode);
           <data key="dName">5 minutes</data>
           <data key="dData">entry/
 time_mode = 300;
-hal_display_setup(time_mode);
+show_setup(time_mode);
 </data>
           <data key="dGeometry">
             <rect x="400.000000" y="283.000000" width="325.000000" height="111.000000"/>
@@ -160,18 +313,18 @@ hal_display_setup(time_mode);
         <node id="n0::n4">
           <data key="dName">5 minutes plus</data>
           <data key="dData">entry/
-hal_display_setup(time_mode);
+show_setup(time_mode);
 
-KEY_LEFT [time_mode &gt; 600]/
+keyLeft.DOWN [time_mode &gt; 600]/
 time_mode -= 300;
-hal_display_setup(time_mode);
+show_setup(time_mode);
 
-KEY_RIGHT [time_mode &lt; 3300]/
+keyRight.DOWN [time_mode &lt; TIME_LIMIT_S]/
 time_mode += 300;
-hal_display_setup(time_mode);
+show_setup(time_mode);
 
-KEY_RIGHT [else]/
-hal_display_setup(time_mode);
+keyRight.DOWN [else]/
+show_setup(time_mode);
 </data>
           <data key="dGeometry">
             <rect x="325.000000" y="500.000000" width="450.000000" height="260.000000"/>
@@ -183,10 +336,11 @@ hal_display_setup(time_mode);
       <data key="dName">Game</data>
       <data key="dData">entry/
 red = green = 0;
-hal_display_game_start();
-hal_audio_play_start();
-hal_timer_start(time_mode * 1000UL);
-hal_display_game(red, green, PLAYER_NONE);
+show(SCREEN_GAME_START);
+display.print(0, 0, "Starting MATCH..");
+play(start_melody, NOTES(start_melody));
+hal_timer_start(time_mode * MS_IN_SECOND);
+show_game(PLAYER_NONE);
 </data>
       <data key="dGeometry">
         <rect x="925.000000" y="100.000000" width="950.000000" height="600.000000"/>
@@ -198,7 +352,7 @@ hal_display_game(red, green, PLAYER_NONE);
         <node id="n1::n0">
           <data key="dName">Wait</data>
           <data key="dData">TIME_TICK_1S/
-hal_display_game(red, green, PLAYER_NONE);
+show_game(PLAYER_NONE);
 </data>
           <data key="dGeometry">
             <rect x="350.000000" y="70.000000" width="250.000000" height="100.000000"/>
@@ -207,13 +361,13 @@ hal_display_game(red, green, PLAYER_NONE);
         <node id="n1::n1">
           <data key="dName">Red</data>
           <data key="dData">entry/
-hal_led_light(PLAYER_RED, 1);
-hal_led_light(PLAYER_GREEN, 0);
-hal_display_game(red, green, PLAYER_RED);
+ledRed.on();
+ledGreen.off();
+show_game(PLAYER_RED);
 
 TIME_TICK_1S/
 red++;
-hal_display_game(red, green, PLAYER_RED);
+show_game(PLAYER_RED);
 </data>
           <data key="dGeometry">
             <rect x="25.000000" y="201.000000" width="350.000000" height="225.000000"/>
@@ -222,13 +376,13 @@ hal_display_game(red, green, PLAYER_RED);
         <node id="n1::n2">
           <data key="dName">Green</data>
           <data key="dData">entry/
-hal_led_light(PLAYER_GREEN, 1);
-hal_led_light(PLAYER_RED, 0);
-hal_display_game(red, green, PLAYER_GREEN);
+ledGreen.on();
+ledRed.off();
+show_game(PLAYER_GREEN);
 
 TIME_TICK_1S/
 green++;
-hal_display_game(red, green, PLAYER_GREEN);
+show_game(PLAYER_GREEN);
 </data>
           <data key="dGeometry">
             <rect x="575.000000" y="201.000000" width="350.000000" height="225.000000"/>
@@ -245,9 +399,10 @@ hal_display_game(red, green, PLAYER_GREEN);
     <node id="n2">
       <data key="dName">Results</data>
       <data key="dData">entry/
-hal_display_final_start();
-hal_audio_play_final();
-hal_display_final(red, green);
+show(SCREEN_FINAL_START);
+display.print(0, 0, "MATCH is OVER!!!");
+play(final_melody, NOTES(final_melody));
+show_final();
 </data>
       <data key="dGeometry">
         <rect x="925.000000" y="775.000000" width="950.000000" height="425.000000"/>
@@ -277,11 +432,11 @@ hal_display_final(red, green);
         <node id="n2::n3">
           <data key="dName">Red Won</data>
           <data key="dData">entry/
-hal_led_light(PLAYER_RED, 1);
-hal_led_light(PLAYER_GREEN, 0);
+ledRed.on();
+ledGreen.off();
 
 TIME_TICK_1S/
-hal_led_toggle(PLAYER_RED);
+ledRed.toggle();
 </data>
           <data key="dGeometry">
             <rect x="25.000000" y="140.486408" width="350.000000" height="150.000000"/>
@@ -290,11 +445,11 @@ hal_led_toggle(PLAYER_RED);
         <node id="n2::n4">
           <data key="dName">Green Won</data>
           <data key="dData">entry/
-hal_led_light(PLAYER_RED, 0);
-hal_led_light(PLAYER_GREEN, 1);
+ledRed.off();
+ledGreen.on();
 
 TIME_TICK_1S/
-hal_led_toggle(PLAYER_GREEN);
+ledGreen.toggle();
 </data>
           <data key="dGeometry">
             <rect x="575.000000" y="140.486408" width="350.000000" height="150.000000"/>
@@ -309,7 +464,7 @@ hal_led_toggle(PLAYER_GREEN);
       </data>
     </node>
     <edge id="n1::n1-n1::n2" source="n1::n1" target="n1::n2">
-      <data key="dData">KEY_GREEN/</data>
+      <data key="dData">keyGreen.DOWN/</data>
       <data key="dSourcePoint">
         <point x="350.000000" y="150.138021"/>
       </data>
@@ -321,7 +476,7 @@ hal_led_toggle(PLAYER_GREEN);
       </data>
     </edge>
     <edge id="n1::n2-n1::n1" source="n1::n2" target="n1::n1">
-      <data key="dData">KEY_RED/</data>
+      <data key="dData">keyRed.DOWN/</data>
       <data key="dSourcePoint">
         <point x="0.000000" y="50.000000"/>
       </data>
@@ -349,7 +504,7 @@ time_mode = 300;
       </data>
     </edge>
     <edge id="n1::n0-n1::n1" source="n1::n0" target="n1::n1">
-      <data key="dData">KEY_RED/</data>
+      <data key="dData">keyRed.DOWN/</data>
       <data key="dGeometry">
         <point x="-150.000000" y="50.000000"/>
       </data>
@@ -364,7 +519,7 @@ time_mode = 300;
       </data>
     </edge>
     <edge id="n1::n0-n1::n2" source="n1::n0" target="n1::n2">
-      <data key="dData">KEY_GREEN/</data>
+      <data key="dData">keyGreen.DOWN/</data>
       <data key="dGeometry">
         <point x="400.000000" y="49.968609"/>
       </data>
@@ -414,7 +569,7 @@ time_mode = 300;
       </data>
     </edge>
     <edge id="n0-n1" source="n0" target="n1">
-      <data key="dData">KEY_OK/</data>
+      <data key="dData">keyOk.DOWN/</data>
       <data key="dSourcePoint">
         <point x="800.000000" y="325.000000"/>
       </data>
@@ -426,7 +581,7 @@ time_mode = 300;
       </data>
     </edge>
     <edge id="n2-n0" source="n2" target="n0">
-      <data key="dData">KEY_OK/</data>
+      <data key="dData">keyOk.DOWN/</data>
       <data key="dGeometry">
         <point x="-475.000000" y="225.000000"/>
       </data>
@@ -467,7 +622,7 @@ time_mode = 300;
       </data>
     </edge>
     <edge id="n0::n1-n0::n2" source="n0::n1" target="n0::n2">
-      <data key="dData">KEY_LEFT/</data>
+      <data key="dData">keyLeft.DOWN/</data>
       <data key="dGeometry">
         <point x="-125.000000" y="25.000000"/>
       </data>
@@ -482,7 +637,7 @@ time_mode = 300;
       </data>
     </edge>
     <edge id="n0::n2-n0::n1" source="n0::n2" target="n0::n1">
-      <data key="dData">KEY_RIGHT/</data>
+      <data key="dData">keyRight.DOWN/</data>
       <data key="dGeometry">
         <point x="75.000000" y="-100.000000"/>
       </data>
@@ -497,7 +652,7 @@ time_mode = 300;
       </data>
     </edge>
     <edge id="n0::n1-n0::n3" source="n0::n1" target="n0::n3">
-      <data key="dData">KEY_RIGHT/</data>
+      <data key="dData">keyRight.DOWN/</data>
       <data key="dGeometry">
         <point x="475.000000" y="25.000000"/>
       </data>
@@ -512,7 +667,7 @@ time_mode = 300;
       </data>
     </edge>
     <edge id="n0::n3-n0::n1" source="n0::n3" target="n0::n1">
-      <data key="dData">KEY_LEFT/</data>
+      <data key="dData">keyLeft.DOWN/</data>
       <data key="dGeometry">
         <point x="250.000000" y="-100.000000"/>
       </data>
@@ -527,7 +682,7 @@ time_mode = 300;
       </data>
     </edge>
     <edge id="n0::n3-n0::n4" source="n0::n3" target="n0::n4">
-      <data key="dData">KEY_RIGHT/
+      <data key="dData">keyRight.DOWN/
 time_mode += 300;
 </data>
       <data key="dSourcePoint">
@@ -541,7 +696,7 @@ time_mode += 300;
       </data>
     </edge>
     <edge id="n0::n4-n0::n3" source="n0::n4" target="n0::n3">
-      <data key="dData">KEY_LEFT [time_mode == 600]/</data>
+      <data key="dData">keyLeft.DOWN [time_mode == 600]/</data>
       <data key="dSourcePoint">
         <point x="200.000000" y="0.000000"/>
       </data>

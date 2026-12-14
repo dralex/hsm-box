@@ -2,7 +2,7 @@
  * The Game Timer Box
  * -----------------------------------------------------------------------------
  *
- * The HAL: LED functions
+ * The speaker driver: a square wave on a pin, the amplifier powered by another
  *
  * Copyright (C) 2026 Alexey Fedoseev <aleksey@fedoseev.net>
  *
@@ -21,16 +21,28 @@
  *
  * ----------------------------------------------------------------------------- */
 
-#ifndef BOX_LIGHT_HEADER
-#define BOX_LIGHT_HEADER
+#ifndef BOX_SPEAKER_HEADER
+#define BOX_SPEAKER_HEADER
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-void hal_led_init(void);
-void hal_led_light(int player, int on);
-void hal_led_toggle(int player);
+/* An instance (cyb_parts.c) */
+typedef struct {
+    int pin;
+    int powerPin;
+} BoxSpeakerConfig;
+
+extern const BoxSpeakerConfig cyb_speaker_config[];
+extern const char *const cyb_speaker_ids[];
+extern const unsigned cyb_speaker_count;
+
+void box_speaker_init(void);
+/* the amplifier powered: on waits for it to start */
+void box_speaker_power(unsigned index, int on);
+/* a square wave of period_us for ms, the period 0 a rest; blocks */
+void box_speaker_tone(unsigned index, unsigned period_us, unsigned ms);
 
 #ifdef __cplusplus
 }

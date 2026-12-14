@@ -1,128 +1,51 @@
 {
   "platform": "LinuxConsole",
-  "components": {
-    "light": {
+  "drivers": {
+    "speaker": {
+      "description": "a speaker: a square wave on a pin, its amplifier powered by another pin",
       "importFiles": [
-        "constants.h",
-        "light.h"
+        "speaker.h"
       ],
       "buildFiles": [
-        "include/constants.h",
-        "include/light.h",
-        "LinuxConsole/light.c"
+        "include/speaker.h",
+        "LinuxConsole/speaker.c"
       ],
-      "initializationFunction": "hal_led_init",
-      "methods": {
-        "hal_led_light": {
-          "parameters": [
-            {
-              "name": "player",
-              "type": "int"
-            },
-            {
-              "name": "on",
-              "type": "int"
-            }
-          ]
+      "config": "BoxSpeakerConfig",
+      "initializationFunction": "box_speaker_init",
+      "parameters": {
+        "pin": {
+          "type": "int",
+          "port": "IN",
+          "description": "the pin of the square wave"
         },
-        "hal_led_toggle": {
-          "parameters": [
-            {
-              "name": "player",
-              "type": "int"
-            }
-          ]
+        "powerPin": {
+          "type": "int",
+          "port": "VCC",
+          "description": "the pin powering the amplifier"
         }
-      }
-    },
-    "display": {
-      "importFiles": [
-        "display.h"
-      ],
-      "buildFiles": [
-        "include/display.h",
-        "LinuxConsole/display.c"
-      ],
-      "initializationFunction": "hal_display_init",
+      },
       "methods": {
-        "hal_display_setup": {
-          "parameters": [
-            {
-              "name": "seconds",
-              "type": "int"
-            }
-          ]
+        "on": {
+          "call": "box_speaker_power(${index}, 1)",
+          "description": "power the amplifier and wait for it to start"
         },
-        "hal_display_game_start": {},
-        "hal_display_game": {
+        "off": {
+          "call": "box_speaker_power(${index}, 0)",
+          "description": "power the amplifier off"
+        },
+        "tone": {
           "parameters": [
             {
-              "name": "red",
-              "type": "int"
+              "name": "period_us",
+              "type": "unsigned"
             },
             {
-              "name": "green",
-              "type": "int"
-            },
-            {
-              "name": "player",
-              "type": "int"
+              "name": "ms",
+              "type": "unsigned"
             }
-          ]
-        },
-        "hal_display_final_start": {},
-        "hal_display_final": {
-          "parameters": [
-            {
-              "name": "red",
-              "type": "int"
-            },
-            {
-              "name": "green",
-              "type": "int"
-            }
-          ]
-        },
-        "hal_display_error": {
-          "parameters": [
-            {
-              "name": "text",
-              "type": "const char *"
-            }
-          ]
-        }
-      }
-    },
-    "audio": {
-      "importFiles": [
-        "audio.h"
-      ],
-      "buildFiles": [
-        "include/audio.h",
-        "LinuxConsole/audio.c"
-      ],
-      "initializationFunction": "hal_audio_init",
-      "methods": {
-        "hal_audio_play_start": {},
-        "hal_audio_play_final": {}
-      }
-    },
-    "buttons": {
-      "signals": {
-        "KEY_RED": {
-          "description": "the red player's button"
-        },
-        "KEY_GREEN": {
-          "description": "the green player's button"
-        },
-        "KEY_OK": {
-          "description": "the OK button"
-        },
-        "KEY_LEFT": {
-          "description": "the left button"
-        },
-        "KEY_RIGHT": {
-          "description": "the right button"
+          ],
+          "call": "box_speaker_tone(${index}, period_us, ms)",
+          "description": "a square wave of the period for ms, the period 0 a rest; blocks"
         }
       }
     }

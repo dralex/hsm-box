@@ -1,210 +1,56 @@
 {
   "platform": "ArduinoUno",
-  "components": {
-    "light": {
+  "drivers": {
+    "speaker": {
+      "description": "a speaker: a square wave on a pin, its amplifier powered by another pin",
       "importFiles": [
-        "constants.h",
-        "light.h"
+        "speaker.h"
       ],
       "buildFiles": [
-        "include/constants.h",
-        "include/light.h",
-        "ArduinoUno/light.c"
+        "include/speaker.h",
+        "ArduinoUno/speaker.c"
       ],
-      "initializationFunction": "hal_led_init",
-      "methods": {
-        "hal_led_light": {
-          "parameters": [
-            {
-              "name": "player",
-              "type": "int"
-            },
-            {
-              "name": "on",
-              "type": "int"
-            }
-          ]
-        },
-        "hal_led_toggle": {
-          "parameters": [
-            {
-              "name": "player",
-              "type": "int"
-            }
-          ]
-        }
-      },
-      "parameters": {
-        "pinRed": {
-          "macro": "BOX_PIN_LED_RED",
-          "type": "int",
-          "description": "the pin of the red player's LED"
-        },
-        "pinGreen": {
-          "macro": "BOX_PIN_LED_GREEN",
-          "type": "int",
-          "description": "the pin of the green player's LED"
-        }
-      }
-    },
-    "display": {
-      "importFiles": [
-        "display.h"
-      ],
-      "buildFiles": [
-        "include/display.h",
-        "ArduinoUno/display.cpp"
-      ],
-      "initializationFunction": "hal_display_init",
-      "methods": {
-        "hal_display_setup": {
-          "parameters": [
-            {
-              "name": "seconds",
-              "type": "int"
-            }
-          ]
-        },
-        "hal_display_game_start": {},
-        "hal_display_game": {
-          "parameters": [
-            {
-              "name": "red",
-              "type": "int"
-            },
-            {
-              "name": "green",
-              "type": "int"
-            },
-            {
-              "name": "player",
-              "type": "int"
-            }
-          ]
-        },
-        "hal_display_final_start": {},
-        "hal_display_final": {
-          "parameters": [
-            {
-              "name": "red",
-              "type": "int"
-            },
-            {
-              "name": "green",
-              "type": "int"
-            }
-          ]
-        },
-        "hal_display_error": {
-          "parameters": [
-            {
-              "name": "text",
-              "type": "const char *"
-            }
-          ]
-        }
-      },
-      "libraries": [
-        "LCD_I2C"
-      ],
-      "parameters": {
-        "address": {
-          "macro": "BOX_LCD_ADDRESS",
-          "type": "int",
-          "default": "0x27",
-          "description": "the I2C address of the LCD: 0x27 (PCF8574), 0x3F (PCF8574A)"
-        }
-      }
-    },
-    "audio": {
-      "importFiles": [
-        "audio.h"
-      ],
-      "buildFiles": [
-        "include/audio.h",
-        "ArduinoUno/audio.c"
-      ],
-      "initializationFunction": "hal_audio_init",
-      "methods": {
-        "hal_audio_play_start": {},
-        "hal_audio_play_final": {}
-      },
+      "config": "BoxSpeakerConfig",
+      "initializationFunction": "box_speaker_init",
       "parameters": {
         "pin": {
-          "macro": "BOX_PIN_AUDIO",
           "type": "int",
-          "description": "the pin of the sound player"
+          "port": "IN",
+          "description": "the pin of the square wave"
         },
-        "pinPower": {
-          "macro": "BOX_PIN_AUDIO_POWER",
+        "powerPin": {
           "type": "int",
-          "description": "the pin powering the sound player"
-        }
-      }
-    },
-    "buttons": {
-      "importFiles": [
-        "buttons.h"
-      ],
-      "buildFiles": [
-        "include/buttons.h",
-        "ArduinoUno/buttons.c"
-      ],
-      "initializationFunction": "hal_buttons_init",
-      "loopActions": [
-        "hal_buttons_scan"
-      ],
-      "signals": {
-        "KEY_RED": {
-          "description": "the red player's button"
-        },
-        "KEY_GREEN": {
-          "description": "the green player's button"
-        },
-        "KEY_OK": {
-          "description": "the OK button"
-        },
-        "KEY_LEFT": {
-          "description": "the left button"
-        },
-        "KEY_RIGHT": {
-          "description": "the right button"
+          "port": "VCC",
+          "description": "the pin powering the amplifier"
         }
       },
-      "parameters": {
-        "pinRed": {
-          "macro": "BOX_PIN_BUTTON_RED",
-          "type": "int",
-          "description": "the pin of the red player's button"
+      "methods": {
+        "on": {
+          "call": "box_speaker_power(${index}, 1)",
+          "description": "power the amplifier and wait for it to start"
         },
-        "pinGreen": {
-          "macro": "BOX_PIN_BUTTON_GREEN",
-          "type": "int",
-          "description": "the pin of the green player's button"
+        "off": {
+          "call": "box_speaker_power(${index}, 0)",
+          "description": "power the amplifier off"
         },
-        "pinOk": {
-          "macro": "BOX_PIN_BUTTON_OK",
-          "type": "int",
-          "description": "the pin of the OK button"
-        },
-        "pinLeft": {
-          "macro": "BOX_PIN_BUTTON_LEFT",
-          "type": "int",
-          "description": "the pin of the left button"
-        },
-        "pinRight": {
-          "macro": "BOX_PIN_BUTTON_RIGHT",
-          "type": "int",
-          "description": "the pin of the right button"
-        },
-        "debounceMs": {
-          "macro": "BOX_BUTTON_DEBOUNCE_MS",
-          "type": "unsigned long",
-          "default": 50,
-          "description": "a change of a button counts this long after the last one, ms"
+        "tone": {
+          "parameters": [
+            {
+              "name": "period_us",
+              "type": "unsigned"
+            },
+            {
+              "name": "ms",
+              "type": "unsigned"
+            }
+          ],
+          "call": "box_speaker_tone(${index}, period_us, ms)",
+          "description": "a square wave of the period for ms, the period 0 a rest; blocks"
         }
       }
-    },
+    }
+  },
+  "components": {
     "errors": {
       "importFiles": [
         "errors.h"

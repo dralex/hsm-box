@@ -1,69 +1,69 @@
 ENTER Setup
-hal_led_light(0, 0)
-hal_led_light(1, 0)
 ENTER 5 minutes
-hal_display_setup(300)
-> KEY_RIGHT
+LCD 0 |SETUP  05:00 min|
+LCD 1 |Press 'OK'      |
+> @keyRight 1
+> +50
 EXIT 5 minutes
 ENTER 5 minutes plus
-hal_display_setup(600)
-> KEY_RIGHT
-hal_display_setup(900)
-> KEY_RIGHT
-hal_display_setup(1200)
-> KEY_RIGHT
-hal_display_setup(1500)
-> KEY_RIGHT
-hal_display_setup(1800)
-> KEY_RIGHT
-hal_display_setup(2100)
-> KEY_RIGHT
-hal_display_setup(2400)
-> KEY_RIGHT
-hal_display_setup(2700)
-> KEY_RIGHT
-hal_display_setup(3000)
-> KEY_RIGHT
-hal_display_setup(3300)
-> KEY_RIGHT
-hal_display_setup(3300)
-> KEY_LEFT
-hal_display_setup(3000)
-> KEY_LEFT
-hal_display_setup(2700)
-> KEY_LEFT
-hal_display_setup(2400)
-> KEY_LEFT
-hal_display_setup(2100)
-> KEY_LEFT
-hal_display_setup(1800)
-> KEY_LEFT
-hal_display_setup(1500)
-> KEY_LEFT
-hal_display_setup(1200)
-> KEY_LEFT
-hal_display_setup(900)
-> KEY_LEFT
-hal_display_setup(600)
-> KEY_LEFT
+LCD 0 |SETUP  10:00 min|
+> @keyRight 0
+> +50
+> keyRight.DOWN
+LCD 0 |SETUP  15:00 min|
+> keyRight.DOWN
+LCD 0 |SETUP  20:00 min|
+> keyRight.DOWN
+LCD 0 |SETUP  25:00 min|
+> keyRight.DOWN
+LCD 0 |SETUP  30:00 min|
+> keyRight.DOWN
+LCD 0 |SETUP  35:00 min|
+> keyRight.DOWN
+LCD 0 |SETUP  40:00 min|
+> keyRight.DOWN
+LCD 0 |SETUP  45:00 min|
+> keyRight.DOWN
+LCD 0 |SETUP  50:00 min|
+> keyRight.DOWN
+LCD 0 |SETUP  55:00 min|
+> keyRight.DOWN
+> keyLeft.DOWN
+LCD 0 |SETUP  50:00 min|
+> keyLeft.DOWN
+LCD 0 |SETUP  45:00 min|
+> keyLeft.DOWN
+LCD 0 |SETUP  40:00 min|
+> keyLeft.DOWN
+LCD 0 |SETUP  35:00 min|
+> keyLeft.DOWN
+LCD 0 |SETUP  30:00 min|
+> keyLeft.DOWN
+LCD 0 |SETUP  25:00 min|
+> keyLeft.DOWN
+LCD 0 |SETUP  20:00 min|
+> keyLeft.DOWN
+LCD 0 |SETUP  15:00 min|
+> keyLeft.DOWN
+LCD 0 |SETUP  10:00 min|
+> keyLeft.DOWN
 EXIT 5 minutes plus
 ENTER 5 minutes
-hal_display_setup(300)
-> KEY_LEFT
+LCD 0 |SETUP  05:00 min|
+> keyLeft.DOWN
 EXIT 5 minutes
 ENTER 3 minutes
-hal_display_setup(180)
-> KEY_LEFT
+LCD 0 |SETUP  03:00 min|
+> keyLeft.DOWN
 EXIT 3 minutes
 ENTER 1 minute
-hal_display_setup(60)
-> KEY_LEFT
-hal_display_setup(60)
-> KEY_RIGHT
+LCD 0 |SETUP  01:00 min|
+> keyLeft.DOWN
+> keyRight.DOWN
 EXIT 1 minute
 ENTER 3 minutes
-hal_display_setup(180)
-> KEY_RIGHT
+LCD 0 |SETUP  03:00 min|
+> keyRight.DOWN
 EXIT 3 minutes
 ENTER 5 minutes
-hal_display_setup(300)
+LCD 0 |SETUP  05:00 min|

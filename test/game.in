@@ -1,22 +1,22 @@
-# the time: 300 s, 180 s, 60 s; KEY_LEFT keeps 60 s
-KEY_LEFT
-KEY_LEFT
-KEY_LEFT
-KEY_RIGHT
-KEY_LEFT
+# the time: 300 s, 180 s, 60 s; the left key keeps 60 s
+keyLeft.DOWN
+keyLeft.DOWN
+keyLeft.DOWN
+keyRight.DOWN
+keyLeft.DOWN
 # the first game: red 2 s, green 3 s, red to the end
-KEY_OK
+keyOk.DOWN
 +1000
-KEY_RED
+keyRed.DOWN
 +2000
-KEY_GREEN
+keyGreen.DOWN
 +3000
-KEY_RED
+keyRed.DOWN
 +54000
 # red won: its LED blinks
 +2000
-KEY_OK
+keyOk.DOWN
 # the second game: nobody plays, a tie
-KEY_OK
+keyOk.DOWN
 +60000
-KEY_OK
+keyOk.DOWN

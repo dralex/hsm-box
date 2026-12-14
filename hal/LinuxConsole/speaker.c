@@ -2,7 +2,7 @@
  * The Game Timer Box
  * -----------------------------------------------------------------------------
  *
- * The HAL: Audio functions
+ * The HAL on the Linux console: the speaker prints its notes
  *
  * Copyright (C) 2026 Alexey Fedoseev <aleksey@fedoseev.net>
  *
@@ -21,19 +21,25 @@
  *
  * ----------------------------------------------------------------------------- */
 
-#ifndef BOX_AUDIO_HEADER
-#define BOX_AUDIO_HEADER
+#include <stdio.h>
 
-#ifdef __cplusplus
-extern "C" {
-#endif
+#include "speaker.h"
 
-void hal_audio_init(void);
-void hal_audio_play_start(void);
-void hal_audio_play_final(void);
-
-#ifdef __cplusplus
+void box_speaker_init(void)
+{
 }
-#endif
 
-#endif
+void box_speaker_power(unsigned index, int on)
+{
+	if (index < cyb_speaker_count) {
+		printf("SPEAKER %s %s\n", cyb_speaker_ids[index], on ? "on" : "off");
+	}
+}
+
+/* the rests are silent */
+void box_speaker_tone(unsigned index, unsigned period_us, unsigned ms)
+{
+	if (index < cyb_speaker_count && period_us != 0) {
+		printf("SPEAKER %s %u us %u ms\n", cyb_speaker_ids[index], period_us, ms);
+	}
+}
