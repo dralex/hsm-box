@@ -18,5 +18,5 @@ LEDs, a 16x2 display and a speaker.
 ```
 
 The keys and the speaker driver need the project HAL `hal/` (the `speaker` driver); the
-values the architecture does not give (`activeHigh/ 1`, `stableMs/ 50` of the keys) are the
-lines of the program.
+active level of the keys (`activeHigh/ 1`) follows from their wires to 5 V; the values the
+architecture does not give (`stableMs/ 50`) are the lines of the program.
