@@ -54,8 +54,8 @@ HAL keeps what the platform lacks:
 CyberiadaPro shows the component comments in the element tree and the
 properties (on the canvas: View > Component comments).
 
-The timer and the `TIME_TICK_1S`, `TIMER_ELAPSED` events come from the platform
-HAL of `hsm-to-c`. Build and upload the program, or export it for the Arduino
+The clock (`TIME_TICK_1S`) and the timer part (`CGML_COMPONENT timer`, `timer.start()`,
+`timer.ELAPSED`) come from the platform HAL of `hsm-to-c`. Build and upload the program, or export it for the Arduino
 IDE (the LCD library copied into the sketch):
 
     hsmc-build diagrams/hsm-box.graphml                        # build/ArduinoUno/hsm-box

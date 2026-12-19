@@ -50,6 +50,11 @@ transitionOrder/ actionFirst
 
 eventPropagation/ block</data>
     </node>
+    <node id="cTimer">
+      <data key="dNote">formal</data>
+      <data key="dName">CGML_COMPONENT timer</data>
+      <data key="dData">type/ timer</data>
+    </node>
     <node id="ckeyRed">
       <data key="dNote">formal</data>
       <data key="dName">CGML_COMPONENT keyRed</data>
@@ -204,7 +209,7 @@ static void show_game(int player)
 {
     show(SCREEN_GAME);
     display.print(0, 0, player == PLAYER_RED ? "RED" : "Red");
-    show_time(0, 5, (int)(hal_timer_left() / MS_IN_SECOND));
+    show_time(0, 5, (int)(timer.left() / MS_IN_SECOND));
     display.print(0, 11, player == PLAYER_GREEN ? "GREEN" : "Green");
     show_time(1, 0, red);
     show_time(1, 11, green);
@@ -339,7 +344,7 @@ red = green = 0;
 show(SCREEN_GAME_START);
 display.print(0, 0, "Starting MATCH..");
 play(start_melody, NOTES(start_melody));
-hal_timer_start(time_mode * MS_IN_SECOND);
+timer.start(time_mode * MS_IN_SECOND);
 show_game(PLAYER_NONE);
 </data>
       <data key="dGeometry">
@@ -534,7 +539,7 @@ time_mode = 300;
       </data>
     </edge>
     <edge id="n1-n2" source="n1" target="n2">
-      <data key="dData">TIMER_ELAPSED/</data>
+      <data key="dData">timer.ELAPSED/</data>
       <data key="dTargetPoint">
         <point x="475.000000" y="0.000000"/>
       </data>
