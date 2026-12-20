@@ -5,7 +5,8 @@ box counts the time each one holds it during the match and shows the winner. Fiv
 LEDs, a 16x2 display and a speaker.
 
 * [The box on Arduino Uno](hsm-box-arch.graphml "architecture") – the keys on D5-D9, the
-  LEDs on D2 and D4, the display on I2C, the speaker on D3 powered by D10
+  LEDs on D2 and D4, the display on I2C, the speaker on D3 powered by D10, the timer of the
+  board
 * [The box program](diagrams/hsm-box.graphml "program") – the setup, the match, the final;
   the screens and the melodies
 * [The values](data.json "data") – the match length, its limit, the times of the teams
@@ -14,7 +15,7 @@ LEDs, a 16x2 display and a speaker.
 
 ```
  hsm-box-arch.graphml ── the parts, their pins, run/ ──► diagrams/hsm-box.graphml ── hsm-to-c ──► Uno
- data.json ── TIME_LIMIT_S/ 3300 ──────────────────────►  CGML_COMPONENT keyOk, speaker, constants
+ data.json ── TIME_LIMIT_S/ 3300 ──────────────────────►  CGML_COMPONENT keyOk, speaker, timer, constants
 ```
 
 The keys and the speaker driver need the project HAL `hal/` (the `speaker` driver); the

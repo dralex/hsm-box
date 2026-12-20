@@ -27,8 +27,10 @@ geometry/ short</data>
 
 name/ The box controller
 
-run/ diagrams/hsm-box.graphml</data>
-    <data key="dGeometry"><rect x="300" y="160" width="480" height="200"/></data>
+run/ diagrams/hsm-box.graphml
+
+timer.type/ timer</data>
+    <data key="dGeometry"><rect x="300" y="160" width="480" height="220"/></data>
     <graph id="uno:">
       <node id="uno:D2"><data key="dVertex">port</data><data key="dName">D2</data></node>
       <node id="uno:D3"><data key="dVertex">port</data><data key="dName">D3</data></node>
