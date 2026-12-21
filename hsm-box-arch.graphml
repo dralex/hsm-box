@@ -19,17 +19,13 @@ platform/ ArduinoUno
 
 description/ Five keys, two LEDs, a 16x2 display and a speaker
 
-geometry/ short</data>
+geometry/ short
+
+refines/ hsm-box-blocks.graphml</data>
   </node>
   <node id="uno">
     <data key="dName">uno</data>
-    <data key="dData">type/ arduino-uno-r3
-
-name/ The box controller
-
-run/ diagrams/hsm-box.graphml
-
-timer.type/ timer</data>
+    <data key="dData">type/ arduino-uno-r3</data>
     <data key="dGeometry"><rect x="300" y="160" width="480" height="220"/></data>
     <graph id="uno:">
       <node id="uno:D2"><data key="dVertex">port</data><data key="dName">D2</data></node>
@@ -47,9 +43,7 @@ timer.type/ timer</data>
   </node>
   <node id="keyRed">
     <data key="dName">keyRed</data>
-    <data key="dData">type/ button
-
-name/ The red player's button</data>
+    <data key="dData">type/ button</data>
     <data key="dGeometry"><rect x="300" y="40" width="70" height="40"/></data>
     <graph id="keyRed:">
       <node id="keyRed:1"><data key="dVertex">port</data><data key="dName">1</data></node>
@@ -58,9 +52,7 @@ name/ The red player's button</data>
   </node>
   <node id="keyGreen">
     <data key="dName">keyGreen</data>
-    <data key="dData">type/ button
-
-name/ The green player's button</data>
+    <data key="dData">type/ button</data>
     <data key="dGeometry"><rect x="390" y="40" width="70" height="40"/></data>
     <graph id="keyGreen:">
       <node id="keyGreen:1"><data key="dVertex">port</data><data key="dName">1</data></node>
@@ -69,9 +61,7 @@ name/ The green player's button</data>
   </node>
   <node id="keyOk">
     <data key="dName">keyOk</data>
-    <data key="dData">type/ button
-
-name/ The OK button</data>
+    <data key="dData">type/ button</data>
     <data key="dGeometry"><rect x="480" y="40" width="70" height="40"/></data>
     <graph id="keyOk:">
       <node id="keyOk:1"><data key="dVertex">port</data><data key="dName">1</data></node>
@@ -80,9 +70,7 @@ name/ The OK button</data>
   </node>
   <node id="keyLeft">
     <data key="dName">keyLeft</data>
-    <data key="dData">type/ button
-
-name/ The left button</data>
+    <data key="dData">type/ button</data>
     <data key="dGeometry"><rect x="570" y="40" width="70" height="40"/></data>
     <graph id="keyLeft:">
       <node id="keyLeft:1"><data key="dVertex">port</data><data key="dName">1</data></node>
@@ -91,9 +79,7 @@ name/ The left button</data>
   </node>
   <node id="keyRight">
     <data key="dName">keyRight</data>
-    <data key="dData">type/ button
-
-name/ The right button</data>
+    <data key="dData">type/ button</data>
     <data key="dGeometry"><rect x="660" y="40" width="70" height="40"/></data>
     <graph id="keyRight:">
       <node id="keyRight:1"><data key="dVertex">port</data><data key="dName">1</data></node>
@@ -102,11 +88,7 @@ name/ The right button</data>
   </node>
   <node id="ledRed">
     <data key="dName">ledRed</data>
-    <data key="dData">type/ led
-
-name/ The red player's LED
-
-color/ red</data>
+    <data key="dData">type/ led</data>
     <data key="dGeometry"><rect x="100" y="160" width="70" height="40"/></data>
     <graph id="ledRed:">
       <node id="ledRed:anode"><data key="dVertex">port</data><data key="dName">anode</data></node>
@@ -115,11 +97,7 @@ color/ red</data>
   </node>
   <node id="ledGreen">
     <data key="dName">ledGreen</data>
-    <data key="dData">type/ led
-
-name/ The green player's LED
-
-color/ green</data>
+    <data key="dData">type/ led</data>
     <data key="dGeometry"><rect x="100" y="230" width="70" height="40"/></data>
     <graph id="ledGreen:">
       <node id="ledGreen:anode"><data key="dVertex">port</data><data key="dName">anode</data></node>
@@ -128,9 +106,7 @@ color/ green</data>
   </node>
   <node id="display">
     <data key="dName">display</data>
-    <data key="dData">type/ lcd1602-i2c
-
-address/ 0x27</data>
+    <data key="dData">type/ lcd1602-i2c</data>
     <data key="dGeometry"><rect x="850" y="260" width="140" height="80"/></data>
     <graph id="display:">
       <node id="display:VCC"><data key="dVertex">port</data><data key="dName">VCC</data></node>

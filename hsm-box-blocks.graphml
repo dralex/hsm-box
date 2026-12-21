@@ -1,0 +1,253 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns">
+  <data key="gFormat">Cyberiada-GraphML-Architecture-1.0</data>
+  <key id="gFormat" for="graphml" attr.name="format" attr.type="string"/>
+  <key id="dName" for="graph" attr.name="name" attr.type="string"/>
+  <key id="dName" for="node" attr.name="name" attr.type="string"/>
+  <key id="dGeometry" for="graph" attr.name="geometry"/>
+  <key id="dGeometry" for="node" attr.name="geometry"/>
+  <key id="dGeometry" for="edge" attr.name="geometry"/>
+  <key id="dSourcePoint" for="edge" attr.name="sourcePoint"/>
+  <key id="dTargetPoint" for="edge" attr.name="targetPoint"/>
+  <key id="dLabelGeometry" for="edge" attr.name="labelGeometry"/>
+  <key id="dNote" for="node" attr.name="note" attr.type="string"/>
+  <key id="dVertex" for="node" attr.name="vertex" attr.type="string"/>
+  <key id="dData" for="node" attr.name="data" attr.type="string"/>
+  <key id="dData" for="edge" attr.name="data" attr.type="string"/>
+  <key id="dPivot" for="edge" attr.name="pivot" attr.type="string"/>
+  <key id="dChunk" for="edge" attr.name="chunk" attr.type="string"/>
+  <key id="dMarkup" for="node" attr.name="markup" attr.type="string"/>
+  <key id="dColor" for="node" attr.name="color" attr.type="string"/>
+  <key id="dColor" for="edge" attr.name="color" attr.type="string"/>
+  <graph id="G" edgedefault="directed">
+    <node id="nMeta">
+      <data key="dNote">formal</data>
+      <data key="dName">CGML_META</data>
+      <data key="dData">name/ The Game Timer Box
+
+platform/ ArduinoUno
+
+scheme/ block
+
+geometry/ full
+
+cyberiadaEditorView/ 0.58504 -48 -242</data>
+    </node>
+    <node id="uno">
+      <data key="dName">uno</data>
+      <data key="dData">type/ arduino-uno-r3
+
+name/ The box controller
+
+run/ diagrams/hsm-box.graphml
+
+timer.type/ timer</data>
+      <data key="dGeometry">
+        <rect x="400.000000" y="200.000000" width="338.000000" height="227.000000"/>
+      </data>
+      <graph id="uno:" edgedefault="directed">
+        <node id="uno:D5">
+          <data key="dVertex">port</data>
+          <data key="dName">D5</data>
+        </node>
+        <node id="uno:D6">
+          <data key="dVertex">port</data>
+          <data key="dName">D6</data>
+        </node>
+        <node id="uno:D7">
+          <data key="dVertex">port</data>
+          <data key="dName">D7</data>
+        </node>
+        <node id="uno:D8">
+          <data key="dVertex">port</data>
+          <data key="dName">D8</data>
+        </node>
+        <node id="uno:D9">
+          <data key="dVertex">port</data>
+          <data key="dName">D9</data>
+        </node>
+        <node id="uno:D2">
+          <data key="dVertex">port</data>
+          <data key="dName">D2</data>
+        </node>
+        <node id="uno:D4">
+          <data key="dVertex">port</data>
+          <data key="dName">D4</data>
+        </node>
+        <node id="uno:I2C">
+          <data key="dVertex">port</data>
+          <data key="dName">I2C</data>
+        </node>
+        <node id="uno:D3">
+          <data key="dVertex">port</data>
+          <data key="dName">D3</data>
+        </node>
+        <node id="uno:D10">
+          <data key="dVertex">port</data>
+          <data key="dName">D10</data>
+        </node>
+      </graph>
+    </node>
+    <node id="keyRed">
+      <data key="dName">keyRed</data>
+      <data key="dData">type/ button
+
+name/ The red player's button</data>
+      <data key="dGeometry">
+        <rect x="300.000000" y="25.000000" width="85.000000" height="85.000000"/>
+      </data>
+      <graph id="keyRed:" edgedefault="directed">
+        <node id="keyRed:1">
+          <data key="dVertex">port</data>
+          <data key="dName">1</data>
+        </node>
+      </graph>
+    </node>
+    <node id="keyGreen">
+      <data key="dName">keyGreen</data>
+      <data key="dData">type/ button
+
+name/ The green player's button</data>
+      <data key="dGeometry">
+        <rect x="375.000000" y="-100.000000" width="85.000000" height="85.000000"/>
+      </data>
+      <graph id="keyGreen:" edgedefault="directed">
+        <node id="keyGreen:1">
+          <data key="dVertex">port</data>
+          <data key="dName">1</data>
+        </node>
+      </graph>
+    </node>
+    <node id="keyOk">
+      <data key="dName">keyOk</data>
+      <data key="dData">type/ button
+
+name/ The OK button</data>
+      <data key="dGeometry">
+        <rect x="650.000000" y="25.000000" width="85.000000" height="85.000000"/>
+      </data>
+      <graph id="keyOk:" edgedefault="directed">
+        <node id="keyOk:1">
+          <data key="dVertex">port</data>
+          <data key="dName">1</data>
+        </node>
+      </graph>
+    </node>
+    <node id="keyLeft">
+      <data key="dName">keyLeft</data>
+      <data key="dData">type/ button
+
+name/ The left button</data>
+      <data key="dGeometry">
+        <rect x="650.000000" y="-100.000000" width="85.000000" height="85.000000"/>
+      </data>
+      <graph id="keyLeft:" edgedefault="directed">
+        <node id="keyLeft:1">
+          <data key="dVertex">port</data>
+          <data key="dName">1</data>
+        </node>
+      </graph>
+    </node>
+    <node id="keyRight">
+      <data key="dName">keyRight</data>
+      <data key="dData">type/ button
+
+name/ The right button</data>
+      <data key="dGeometry">
+        <rect x="800.000000" y="25.000000" width="85.000000" height="85.000000"/>
+      </data>
+      <graph id="keyRight:" edgedefault="directed">
+        <node id="keyRight:1">
+          <data key="dVertex">port</data>
+          <data key="dName">1</data>
+        </node>
+      </graph>
+    </node>
+    <node id="ledRed">
+      <data key="dName">ledRed</data>
+      <data key="dData">type/ led
+
+name/ The red player's LED
+
+color/ red</data>
+      <data key="dGeometry">
+        <rect x="100.000000" y="150.000000" width="85.000000" height="85.000000"/>
+      </data>
+      <graph id="ledRed:" edgedefault="directed">
+        <node id="ledRed:anode">
+          <data key="dVertex">port</data>
+          <data key="dName">anode</data>
+        </node>
+      </graph>
+    </node>
+    <node id="ledGreen">
+      <data key="dName">ledGreen</data>
+      <data key="dData">type/ led
+
+name/ The green player's LED
+
+color/ green</data>
+      <data key="dGeometry">
+        <rect x="100.000000" y="300.000000" width="85.000000" height="85.000000"/>
+      </data>
+      <graph id="ledGreen:" edgedefault="directed">
+        <node id="ledGreen:anode">
+          <data key="dVertex">port</data>
+          <data key="dName">anode</data>
+        </node>
+      </graph>
+    </node>
+    <node id="display">
+      <data key="dName">display</data>
+      <data key="dData">type/ lcd1602-i2c
+
+address/ 0x27</data>
+      <data key="dGeometry">
+        <rect x="875.000000" y="250.000000" width="85.000000" height="85.000000"/>
+      </data>
+      <graph id="display:" edgedefault="directed">
+        <node id="display:I2C">
+          <data key="dVertex">port</data>
+          <data key="dName">I2C</data>
+        </node>
+      </graph>
+    </node>
+    <node id="speaker">
+      <data key="dName">speaker</data>
+      <data key="dData">type/ speaker</data>
+      <data key="dGeometry">
+        <rect x="98.171875" y="-4.328125" width="88.656250" height="88.656250"/>
+      </data>
+      <graph id="speaker:" edgedefault="directed">
+        <node id="speaker:IN">
+          <data key="dVertex">port</data>
+          <data key="dName">IN</data>
+        </node>
+        <node id="speaker:VCC">
+          <data key="dVertex">port</data>
+          <data key="dName">VCC</data>
+        </node>
+      </graph>
+    </node>
+    <edge id="keyRed:1-uno:D5" source="keyRed:1" target="uno:D5">
+    </edge>
+    <edge id="keyGreen:1-uno:D6" source="keyGreen:1" target="uno:D6">
+    </edge>
+    <edge id="keyOk:1-uno:D7" source="keyOk:1" target="uno:D7">
+    </edge>
+    <edge id="keyLeft:1-uno:D8" source="keyLeft:1" target="uno:D8">
+    </edge>
+    <edge id="keyRight:1-uno:D9" source="keyRight:1" target="uno:D9">
+    </edge>
+    <edge id="ledRed:anode-uno:D2" source="ledRed:anode" target="uno:D2">
+    </edge>
+    <edge id="ledGreen:anode-uno:D4" source="ledGreen:anode" target="uno:D4">
+    </edge>
+    <edge id="display:I2C-uno:I2C" source="display:I2C" target="uno:I2C">
+    </edge>
+    <edge id="speaker:IN-uno:D3" source="speaker:IN" target="uno:D3">
+    </edge>
+    <edge id="speaker:VCC-uno:D10" source="speaker:VCC" target="uno:D10">
+    </edge>
+  </graph>
+</graphml>
